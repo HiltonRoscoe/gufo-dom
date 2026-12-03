@@ -1,0 +1,157 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records for the DOM Standard Review Draft of 15 June 2020.
+# The spine does not import this vocabulary. The edition test compares
+# cit:citedEdition with cit:modeledEdition. Where they differ, no file
+# owl:imports the modeled ontology. A living-standard URL is not a date.
+# Wave-10 siblings that are not on main have no modeledBy.
+
+<https://hiltonroscoe.com/ns/gufo/dom#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/dom#> ;
+    dc:title "gUFO-DOM citation records"@en ;
+    rdfs:comment "Bibliography of the 15 June 2020 review draft. Not part of the reasoned graph."@en .
+
+# --- Normative ---
+
+dom:citedConsole a markup:ReferencedPublication ;
+    rdfs:label "Console Standard, Living Standard"@en ;
+    cit:citedEdition "Console Standard, Living Standard" ;
+    rdfs:comment "Normative. Undated living standard. No ontology."@en .
+
+dom:citedDeviceOrientation a markup:ReferencedPublication ;
+    rdfs:label "DeviceOrientation Event Specification"@en ;
+    cit:citedEdition "DeviceOrientation Event Specification" ;
+    rdfs:comment "Normative. Undated draft. No ontology."@en .
+
+dom:citedEcmascript a markup:ReferencedPublication ;
+    rdfs:label "ECMAScript Language Specification"@en ;
+    cit:citedEdition "ECMAScript Language Specification" ;
+    rdfs:comment "Normative. Undated multipage URL. No ontology."@en .
+
+dom:citedEncoding a markup:ReferencedPublication ;
+    rdfs:label "Encoding Standard, Living Standard"@en ;
+    cit:citedEdition "Encoding Standard, Living Standard" ;
+    rdfs:comment "Normative. Undated living standard. No ontology."@en .
+
+dom:citedHrTime a markup:ReferencedPublication ;
+    rdfs:label "High Resolution Time"@en ;
+    cit:citedEdition "High Resolution Time" ;
+    rdfs:comment "Normative. Undated draft. No ontology."@en .
+
+dom:citedHtml a markup:ReferencedPublication ;
+    rdfs:label "HTML Standard, Living Standard"@en ;
+    cit:citedEdition "HTML Standard, Living Standard" ;
+    rdfs:comment "Normative. The entry gives the undated living-standard URL. That URL is not an edition match. gufo-html is a wave-10 sibling and is not on main. Not an import. No Window class."@en .
+
+dom:citedInfra a markup:ReferencedPublication ;
+    rdfs:label "Infra Standard, Living Standard"@en ;
+    cit:citedEdition "Infra Standard, Living Standard" ;
+    rdfs:comment "Normative. Undated living standard. No ontology. Ordered-set operations stay with Infra."@en .
+
+dom:citedSelectors4 a markup:ReferencedPublication ;
+    rdfs:label "Selectors Level 4"@en ;
+    cit:citedEdition "Selectors Level 4" ;
+    rdfs:comment "Normative. Undated CSSWG draft. gufo-selectors is a wave-10 sibling and is not on main. Not an import. No selector class."@en .
+
+dom:citedServiceWorkers a markup:ReferencedPublication ;
+    rdfs:label "Service Workers 1"@en ;
+    cit:citedEdition "Service Workers 1" ;
+    rdfs:comment "Normative. Undated draft. No ontology."@en .
+
+dom:citedTouchEvents a markup:ReferencedPublication ;
+    rdfs:label "Touch Events"@en ;
+    cit:citedEdition "Touch Events" ;
+    rdfs:comment "Normative. Undated draft. No ontology."@en .
+
+dom:citedUiEvents a markup:ReferencedPublication ;
+    rdfs:label "UI Events"@en ;
+    cit:citedEdition "UI Events" ;
+    rdfs:comment "Normative. Undated draft. Event interface types that UI Events defines are not declared here. No ontology."@en .
+
+dom:citedUrl a markup:ReferencedPublication ;
+    rdfs:label "URL Standard, Living Standard"@en ;
+    cit:citedEdition "URL Standard, Living Standard" ;
+    rdfs:comment "Normative. Undated living standard. No ontology."@en .
+
+dom:citedWebIdl a markup:ReferencedPublication ;
+    rdfs:label "Web IDL"@en ;
+    cit:citedEdition "Web IDL" ;
+    rdfs:comment "Normative. Undated draft. No ontology. A Web IDL mixin is not an OWL class."@en .
+
+dom:citedXml10 a markup:ReferencedPublication ;
+    rdfs:label "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Normative. REC of 26 November 2008. T5. This owner axiom is false of a DOM document: xml1:Document has exactly one document element and exactly one document type and is well-formed XML. This owner axiom is false of a DOM element: xml1:Element has exactly one xml1:ElementType. This owner axiom is false of a DOM attribute: xml1:Attribute is not a node. Not an import. Not a subclass. Alignment is ontology/alignment.ttl."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+dom:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 (Third Edition), 8 December 2009"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Normative. REC of 8 December 2009. The bibliographic title and the date name the same edition the xmlns ontology models. T5 does not import it. A namespace-well-formed element is an XML element, and the XML element axioms above are already false of a DOM element. Not a subclass of xmlns:ExpandedName. The check is dom:QualifiedNameValidation."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+# --- Informative ---
+
+dom:citedCssomView a markup:ReferencedPublication ;
+    rdfs:label "CSSOM View Module"@en ;
+    cit:citedEdition "CSSOM View Module" ;
+    rdfs:comment "Informative. Undated draft. No ontology."@en .
+
+dom:citedDomLevel3Core a markup:ReferencedPublication ;
+    rdfs:label "Document Object Model (DOM) Level 3 Core Specification, 7 April 2004"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 3 Core Specification, 7 April 2004" ;
+    rdfs:comment "Informative. REC of 7 April 2004. No ontology. T4. Section 9 removes interfaces from this generation. Those interfaces are not redeclared."@en .
+
+dom:citedDomLevel3XPath a markup:ReferencedPublication ;
+    rdfs:label "Document Object Model (DOM) Level 3 XPath Specification, 3 November 2020"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 3 XPath Specification, 3 November 2020" ;
+    rdfs:comment "Informative. The review draft's bibliography dates this NOTE 3 November 2020. The family member that is a Candidate Recommendation of 31 March 2003 is a different document and is not this entry. No ontology. The XPath host interfaces in section 8 are incomplete."@en .
+
+dom:citedDomParsing a markup:ReferencedPublication ;
+    rdfs:label "DOM Parsing and Serialization"@en ;
+    cit:citedEdition "DOM Parsing and Serialization" ;
+    rdfs:comment "Informative. Undated GitHub draft. The family Candidate Recommendation of 17 June 2014 is a different document. No ontology."@en .
+
+dom:citedElementTraversal a markup:ReferencedPublication ;
+    rdfs:label "DOM Standard, Living Standard"@en ;
+    cit:citedEdition "DOM Standard, Living Standard" ;
+    rdfs:comment "Informative bibliography key ELEMENTTRAVERSAL. The entry's URL is https://dom.spec.whatwg.org/, the living standard, not a separate Element Traversal recommendation. The pinned edition is the 15 June 2020 review draft of that living standard. No second ontology."@en .
+
+dom:citedFullscreen a markup:ReferencedPublication ;
+    rdfs:label "Fullscreen API Standard, Living Standard"@en ;
+    cit:citedEdition "Fullscreen API Standard, Living Standard" ;
+    rdfs:comment "Informative. Undated living standard. No ontology."@en .
+
+dom:citedIndexedDb a markup:ReferencedPublication ;
+    rdfs:label "Indexed Database API"@en ;
+    cit:citedEdition "Indexed Database API" ;
+    rdfs:comment "Informative. Undated draft. No ontology."@en .
+
+dom:citedSelectorsApi2 a markup:ReferencedPublication ;
+    rdfs:label "Selectors API Level 2"@en ;
+    cit:citedEdition "Selectors API Level 2" ;
+    rdfs:comment "Informative. Undated draft. No ontology."@en .
+
+dom:citedDomLevel3Events a markup:ReferencedPublication ;
+    rdfs:label "Document Object Model (DOM) Level 3 Events Specification, 7 November 2003"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 3 Events Specification, 7 November 2003" ;
+    rdfs:comment "Informative. The bibliography URL is the NOTE of 7 November 2003. No ontology. Mutation events named there are removed by section 9 and are not redeclared. UI Events, which is normative and undated, is a different entry."@en .
+
+dom:citedXPath10 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) Version 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "Informative. REC of 16 November 1999. The review draft says the DOM XPath interface definitions are incomplete, and the W3C status marks them non-normative. T4. xpath:Expression stays in the XPath ontology. This owner axiom is false of a DOM node: an XPath tree node is built from a namespace-conformant XML source and is not a live HTML node. Not an import. Alignment only."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, W3C Recommendation 16 November 1999" .

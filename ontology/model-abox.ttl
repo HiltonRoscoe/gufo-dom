@@ -1,0 +1,45 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/dom#model-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/dom#model> ;
+    dc:title "gUFO-DOM examples"@en ;
+    rdfs:comment "Small A-box. The individuals make the competency questions non-vacuous. No specification text is copied."@en .
+
+dom:june2020ReviewDraft a markup:Recommendation ;
+    rdfs:label "DOM Standard Review Draft, 15 June 2020"@en ;
+    rdfs:comment "The pinned review draft, also issued as a W3C Recommendation snapshot. It defines the DOM language individual."@en ;
+    markup:defines dom:domRules .
+
+dom:domRules a dom:DomLanguage ;
+    rdfs:label "DOM rules of the 15 June 2020 review draft"@en .
+
+dom:sampleDocument a dom:Document ;
+    rdfs:label "sample document"@en ;
+    dom:hasDocumentElement dom:sampleElement .
+
+dom:sampleElement a dom:Element ;
+    rdfs:label "sample element"@en .
+
+dom:sampleAttr a dom:Attr ;
+    rdfs:label "sample attribute"@en ;
+    gufo:inheresIn dom:sampleElement .
+
+dom:sampleEvent a dom:EventObject ;
+    rdfs:label "sample event object"@en .
+
+dom:sampleDispatch a dom:EventDispatch ;
+    rdfs:label "sample dispatch"@en .
+
+dom:sampleSignal a dom:AbortSignal ;
+    rdfs:label "sample abort signal"@en .
+
+dom:sampleParentage a dom:ParentChild ;
+    rdfs:label "sample parent-child link"@en ;
+    gufo:mediates dom:sampleDocument , dom:sampleElement ;
+    dom:parentEnd dom:sampleDocument ;
+    dom:childEnd dom:sampleElement .
