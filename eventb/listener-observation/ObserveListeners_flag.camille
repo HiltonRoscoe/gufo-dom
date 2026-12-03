@@ -1,0 +1,40 @@
+machine ObserveListeners_flag /* Superposition. observedFlag is true exactly when the phase is observed. */
+
+refines ObserveListeners
+
+sees ListenerWatch
+
+variables
+  nonPassive
+  phase
+  cancelable
+  observedFlag
+
+invariants
+  @typing_listeners nonPassive∈Collection
+  @typing_phase phase∈Phase
+  @typing_cancelable cancelable∈BOOL
+  @typing_flag observedFlag∈BOOL
+  @glue phase=observed⇔observedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_listeners nonPassive ≔ initialNonPassive
+  @init_phase phase ≔ watching
+  @init_cancelable cancelable :∈ BOOL
+  @init_flag observedFlag ≔ FALSE
+  end
+
+  event clearCancelable
+  refines clearCancelable
+  where
+  @grd_phase phase=watching
+  @grd_empty nonPassive=empty
+  then
+  @act_cancel cancelable ≔ FALSE
+  @act_phase phase ≔ observed
+  @act_flag observedFlag ≔ TRUE
+  end
+
+end

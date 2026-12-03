@@ -1,0 +1,31 @@
+context DispatchPath /* Path structs and the two walks. The struct collection is machine state. It is not an event-object class. */
+
+sets
+  Struct
+  Collection
+  Phase
+  Mark
+
+constants
+  empty
+  initialPath
+  member
+  drop
+  mark
+  atTarget
+  bubbles
+  capturing
+  bubbling
+  cleared
+
+axioms
+  @empty empty∈Collection
+  @initial initialPath∈Collection
+  @member member∈Collection×Struct→BOOL
+  @drop drop∈Collection×Struct→Collection
+  @mark mark∈Mark
+  @at_target atTarget∈Struct×Mark→BOOL
+  @bubbles bubbles∈BOOL
+  @phases partition(Phase,{capturing},{bubbling},{cleared})
+
+end

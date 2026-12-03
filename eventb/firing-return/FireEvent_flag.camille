@@ -1,0 +1,42 @@
+machine FireEvent_flag /* Superposition. firedFlag is true exactly when the phase is returned. The copied result is retained. */
+
+refines FireEvent
+
+sees FiringReturn
+
+variables
+  phase
+  dispatchResult
+  returnedValue
+  firedFlag
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_dispatch dispatchResult∈BOOL
+  @typing_returned returnedValue∈BOOL
+  @typing_flag firedFlag∈BOOL
+  @glue phase=returned⇔firedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_dispatch dispatchResult :∈ BOOL
+  @init_returned returnedValue ≔ FALSE
+  @init_flag firedFlag ≔ FALSE
+  end
+
+  event fire
+  refines fire
+  any eventObject target
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  @grd_target target∈Target
+  then
+  @act_phase phase ≔ returned
+  @act_value returnedValue ≔ dispatchResult
+  @act_flag firedFlag ≔ TRUE
+  end
+
+end

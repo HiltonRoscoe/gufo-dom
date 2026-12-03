@@ -1,0 +1,32 @@
+machine ObserveListeners /* When no non-passive listener remains, cancelable is cleared. */
+
+sees ListenerWatch
+
+variables
+  nonPassive
+  phase
+  cancelable
+
+invariants
+  @typing_listeners nonPassive∈Collection
+  @typing_phase phase∈Phase
+  @typing_cancelable cancelable∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_listeners nonPassive ≔ initialNonPassive
+  @init_phase phase ≔ watching
+  @init_cancelable cancelable :∈ BOOL
+  end
+
+  event clearCancelable
+  where
+  @grd_phase phase=watching
+  @grd_empty nonPassive=empty
+  then
+  @act_cancel cancelable ≔ FALSE
+  @act_phase phase ≔ observed
+  end
+
+end

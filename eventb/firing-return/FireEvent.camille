@@ -1,0 +1,34 @@
+machine FireEvent /* The firing return is the dispatch result. This event does not choose true or false. */
+
+sees FiringReturn
+
+variables
+  phase
+  dispatchResult
+  returnedValue
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_dispatch dispatchResult∈BOOL
+  @typing_returned returnedValue∈BOOL
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_dispatch dispatchResult :∈ BOOL
+  @init_returned returnedValue ≔ FALSE
+  end
+
+  event fire
+  any eventObject target
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  @grd_target target∈Target
+  then
+  @act_phase phase ≔ returned
+  @act_value returnedValue ≔ dispatchResult
+  end
+
+end

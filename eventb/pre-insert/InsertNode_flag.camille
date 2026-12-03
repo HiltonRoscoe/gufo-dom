@@ -1,0 +1,48 @@
+machine InsertNode_flag /* Superposition. insertedFlag is true exactly when the phase is inserted. */
+
+refines InsertNode
+
+sees PreInsert
+
+variables
+  phase
+  result
+  insertedFlag
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_result result∈Node
+  @typing_flag insertedFlag∈BOOL
+  @glue phase=inserted⇔insertedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_result result :∈ Node
+  @init_flag insertedFlag ≔ FALSE
+  end
+
+  event insert
+  refines insert
+  any node parent child nodeKind parentKind
+  where
+  @grd_phase phase=pending
+  @grd_node node∈Node
+  @grd_parent parent∈Parent
+  @grd_child child∈Child
+  @grd_node_kind nodeKind∈NodeKind
+  @grd_parent_kind parentKind∈ParentKind
+  @grd_node_class kindOfNode(node↦mark)=nodeKind
+  @grd_parent_class kindOfParent(parent↦mark)=parentKind
+  @grd_placed placed(child↦parent)=TRUE
+  @grd_ancestor ancestor(node↦parent)=FALSE
+  @grd_count countOk(pairOf(nodeKind↦parentKind)↦elementChildren(parent↦mark))=TRUE
+  @grd_doctype doctypeOk(pairOf(nodeKind↦parentKind)↦doctypeChildren(parent↦mark))=TRUE
+  then
+  @act_phase phase ≔ inserted
+  @act_result result ≔ node
+  @act_flag insertedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,39 @@
+machine RunAbortAlgorithms /* Run one abort algorithm, then empty the collection once nothing remains. The aborted flag is the other development. */
+
+sees AbortAlgorithms
+
+variables
+  pending
+  phase
+
+invariants
+  @typing_pending pending∈Collection
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_pending pending ≔ initialAlgorithms
+  @init_phase phase ≔ running
+  end
+
+  event run
+  any algorithm
+  where
+  @grd_phase phase=running
+  @grd_algorithm algorithm∈Algorithm
+  @grd_member member(pending↦algorithm)=TRUE
+  then
+  @act_pending pending ≔ drop(pending↦algorithm)
+  end
+
+  event emptyAlgorithms
+  where
+  @grd_phase phase=running
+  @grd_empty pending=empty
+  then
+  @act_pending pending ≔ empty
+  @act_phase phase ≔ emptied
+  end
+
+end

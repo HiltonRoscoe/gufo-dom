@@ -1,0 +1,101 @@
+machine WalkPath_flag /* Superposition. The walks are retained. pathCleared is true exactly when the phase is cleared. */
+
+refines WalkPath
+
+sees DispatchPath
+
+variables
+  path
+  pendingCapture
+  pendingBubble
+  phase
+  pathCleared
+
+invariants
+  @typing_path path∈Collection
+  @typing_capture pendingCapture∈Collection
+  @typing_bubble pendingBubble∈Collection
+  @typing_phase phase∈Phase
+  @typing_flag pathCleared∈BOOL
+  @glue phase=cleared⇔pathCleared=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_path path ≔ initialPath
+  @init_capture pendingCapture ≔ initialPath
+  @init_bubble pendingBubble ≔ initialPath
+  @init_phase phase ≔ capturing
+  @init_flag pathCleared ≔ FALSE
+  end
+
+  event invokeCapturing
+  refines invokeCapturing
+  any struct
+  where
+  @grd_phase phase=capturing
+  @grd_struct struct∈Struct
+  @grd_member member(pendingCapture↦struct)=TRUE
+  then
+  @act_pending pendingCapture ≔ drop(pendingCapture↦struct)
+  end
+
+  event finishCapturing
+  refines finishCapturing
+  where
+  @grd_phase phase=capturing
+  @grd_empty pendingCapture=empty
+  then
+  @act_phase phase ≔ bubbling
+  end
+
+  event invokeAtTarget
+  refines invokeAtTarget
+  any struct
+  where
+  @grd_phase phase=bubbling
+  @grd_struct struct∈Struct
+  @grd_member member(pendingBubble↦struct)=TRUE
+  @grd_target atTarget(struct↦mark)=TRUE
+  then
+  @act_pending pendingBubble ≔ drop(pendingBubble↦struct)
+  end
+
+  event invokeBubbling
+  refines invokeBubbling
+  any struct
+  where
+  @grd_phase phase=bubbling
+  @grd_struct struct∈Struct
+  @grd_member member(pendingBubble↦struct)=TRUE
+  @grd_off atTarget(struct↦mark)=FALSE
+  @grd_bubbles bubbles=TRUE
+  then
+  @act_pending pendingBubble ≔ drop(pendingBubble↦struct)
+  end
+
+  event skipBubbling
+  refines skipBubbling
+  any struct
+  where
+  @grd_phase phase=bubbling
+  @grd_struct struct∈Struct
+  @grd_member member(pendingBubble↦struct)=TRUE
+  @grd_off atTarget(struct↦mark)=FALSE
+  @grd_bubbles bubbles=FALSE
+  then
+  @act_pending pendingBubble ≔ drop(pendingBubble↦struct)
+  end
+
+  event clearPath
+  refines clearPath
+  where
+  @grd_phase phase=bubbling
+  @grd_empty pendingBubble=empty
+  then
+  @act_path path ≔ empty
+  @act_phase phase ≔ cleared
+  @act_flag pathCleared ≔ TRUE
+  end
+
+end

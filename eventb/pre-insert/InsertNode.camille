@@ -1,0 +1,40 @@
+machine InsertNode /* Pre-insert is enabled when the kind pair, the ancestor test, and the child counters allow it. The node is what the algorithm returns. */
+
+sees PreInsert
+
+variables
+  phase
+  result
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_result result∈Node
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_result result :∈ Node
+  end
+
+  event insert
+  any node parent child nodeKind parentKind
+  where
+  @grd_phase phase=pending
+  @grd_node node∈Node
+  @grd_parent parent∈Parent
+  @grd_child child∈Child
+  @grd_node_kind nodeKind∈NodeKind
+  @grd_parent_kind parentKind∈ParentKind
+  @grd_node_class kindOfNode(node↦mark)=nodeKind
+  @grd_parent_class kindOfParent(parent↦mark)=parentKind
+  @grd_placed placed(child↦parent)=TRUE
+  @grd_ancestor ancestor(node↦parent)=FALSE
+  @grd_count countOk(pairOf(nodeKind↦parentKind)↦elementChildren(parent↦mark))=TRUE
+  @grd_doctype doctypeOk(pairOf(nodeKind↦parentKind)↦doctypeChildren(parent↦mark))=TRUE
+  then
+  @act_phase phase ≔ inserted
+  @act_result result ≔ node
+  end
+
+end

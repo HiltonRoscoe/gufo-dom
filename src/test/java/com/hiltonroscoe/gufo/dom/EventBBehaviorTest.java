@@ -20,17 +20,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Camille developments for signal abort, the two dispatch returns, and
- * event construction. Path walks, pre-insert validity, and firing's return
- * stay recorded. They are not rewritten as flags.
+ * Camille developments for signal abort, dispatch, construction, the path
+ * walks, the abort-algorithm collection, firing's copied return, listener
+ * observation, and pre-insert. Qualified names and slot assignment stay
+ * recorded.
  */
 class EventBBehaviorTest {
 
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
-    private static final String PATH_WALK = "∀s·s∈Path⇒visited(s)";
-    private static final String PARENT_KINDS = "parent∈Document∨parent∈Element";
-    private static final String ALGORITHMS = "∀a·a∈Algorithm⇒ran(a)";
     private static final String SLOTS = "∀n·n∈Slotable⇒assigned(n)";
     private static final Pattern ROW = Pattern.compile(
             "(?m)^(dom:EventB-[A-Za-z0-9_-]+ a ebcov:EventBCoverage ;.*?)(?=^dom:EventB-|\\z)",
@@ -40,12 +38,14 @@ class EventBBehaviorTest {
     void developmentsMatchTheRegistry() throws Exception {
         String registry = Files.readString(ROOT.resolve("eventb/behavior-coverage.ttl"), StandardCharsets.UTF_8);
         assertTrue(registry.contains("owl:imports <" + VOCABULARY + ">"));
-        assertRejection(PATH_WALK, registry);
-        assertRejection(PARENT_KINDS, registry);
-        assertRejection(ALGORITHMS, registry);
         assertRejection(SLOTS, registry);
-        assertFalse(registry.contains("phase ≔ inserted"), "pre-insert validity was weakened to a phase");
-        assertFalse(registry.contains("phase ≔ fired"), "the firing return was weakened to a phase");
+        assertTrue(registry.contains("not-imported https://hiltonroscoe.com/ns/gufo/xml#"));
+        assertTrue(registry.contains("returnedValue ≔ dispatchResult"));
+        assertTrue(registry.contains("pendingBubble=empty"));
+        assertTrue(registry.contains("nonPassive=empty"));
+        assertTrue(registry.contains("countOk(pairOf(nodeKind↦parentKind)↦elementChildren(parent↦mark))=TRUE"));
+        assertFalse(registry.contains("parent∈Document∨parent∈Element"));
+        assertFalse(registry.contains("phase ≔ fired"), "firing chooses a boolean phase");
 
         assertEquals(
                 List.of("phase=pending", "signal∈Signal"),
@@ -77,14 +77,28 @@ class EventBBehaviorTest {
         Set<String> abort = check(registry, ROOT.resolve("eventb/signal-abort"), Set.of(
                 "AbortSignaling.buc", "SignalAbort.bum", "SignalAbort_flag.bum"));
         assertTrue(abort.contains("dom:EventB-abort"));
-        assertTrue(abort.contains("dom:EventB-abort-algorithms"));
+        assertTrue(abort.contains("dom:EventB-slot-assignment"));
         assertFalse(abort.contains("dom:EventB-dispatch-true"));
+
+        Set<String> algorithms = check(registry, ROOT.resolve("eventb/abort-algorithms"), Set.of(
+                "AbortAlgorithms.buc", "RunAbortAlgorithms.bum", "RunAbortAlgorithms_flag.bum"));
+        assertTrue(algorithms.contains("dom:EventB-abort-run"));
+        assertTrue(algorithms.contains("dom:EventB-abort-algorithms"));
+        assertFalse(algorithms.contains("dom:EventB-abort"));
 
         Set<String> returnedTrue = check(registry, ROOT.resolve("eventb/dispatch-returned-true"), Set.of(
                 "DispatchAccepted.buc", "DispatchReturnTrue.bum", "DispatchReturnTrue_flag.bum"));
         assertTrue(returnedTrue.contains("dom:EventB-dispatch-true"));
-        assertTrue(returnedTrue.contains("dom:EventB-dispatch-path"));
+        assertTrue(returnedTrue.contains("dom:EventB-qualified-name"));
         assertFalse(returnedTrue.contains("dom:EventB-dispatch-false"));
+
+        Set<String> path = check(registry, ROOT.resolve("eventb/dispatch-path"), Set.of(
+                "DispatchPath.buc", "WalkPath.bum", "WalkPath_flag.bum"));
+        assertTrue(path.contains("dom:EventB-dispatch-capture"));
+        assertTrue(path.contains("dom:EventB-dispatch-bubble"));
+        assertTrue(path.contains("dom:EventB-dispatch-skip"));
+        assertTrue(path.contains("dom:EventB-dispatch-path"));
+        assertFalse(path.contains("dom:EventB-dispatch-true"));
 
         Set<String> returnedFalse = check(registry, ROOT.resolve("eventb/dispatch-returned-false"), Set.of(
                 "DispatchCanceled.buc", "DispatchReturnFalse.bum", "DispatchReturnFalse_flag.bum"));
@@ -95,6 +109,20 @@ class EventBBehaviorTest {
                 "EventConstruction.buc", "ConstructEvent.bum", "ConstructEvent_flag.bum"));
         assertTrue(construction.contains("dom:EventB-construct"));
         assertTrue(construction.contains("dom:EventB-construct-dictionary"));
+
+        Set<String> firing = check(registry, ROOT.resolve("eventb/firing-return"), Set.of(
+                "FiringReturn.buc", "FireEvent.bum", "FireEvent_flag.bum"));
+        assertTrue(firing.contains("dom:EventB-firing-return"));
+        assertFalse(firing.contains("dom:EventB-dispatch-true"));
+
+        Set<String> listeners = check(registry, ROOT.resolve("eventb/listener-observation"), Set.of(
+                "ListenerWatch.buc", "ObserveListeners.bum", "ObserveListeners_flag.bum"));
+        assertTrue(listeners.contains("dom:EventB-listener-observation"));
+
+        Set<String> insert = check(registry, ROOT.resolve("eventb/pre-insert"), Set.of(
+                "PreInsert.buc", "InsertNode.bum", "InsertNode_flag.bum"));
+        assertTrue(insert.contains("dom:EventB-mutation-validity"));
+        assertTrue(insert.contains("dom:EventB-insert-order"));
 
         walkAbort();
         walkReturn(true);

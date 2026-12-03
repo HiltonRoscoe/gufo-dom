@@ -1,0 +1,23 @@
+context AbortAlgorithms /* The abort-algorithm collection is machine state. It is not a second abort-signal class. */
+
+sets
+  Algorithm
+  Collection
+  Phase
+
+constants
+  empty
+  initialAlgorithms
+  member
+  drop
+  running
+  emptied
+
+axioms
+  @empty empty∈Collection
+  @initial initialAlgorithms∈Collection
+  @member member∈Collection×Algorithm→BOOL
+  @drop drop∈Collection×Algorithm→Collection
+  @phases partition(Phase,{running},{emptied})
+
+end
