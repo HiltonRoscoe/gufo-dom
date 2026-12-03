@@ -1,0 +1,68 @@
+machine ApplyDictionary /* Turn the missing value into a dictionary, then copy each member onto a matching attribute. */
+
+sees EventDictionary
+
+variables
+  dictionary
+  pending
+  attributes
+  phase
+
+invariants
+  @typing_dictionary dictionary∈Map
+  @typing_pending pending∈Collection
+  @typing_attributes attributes∈Map
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_dictionary dictionary ≔ emptyMap
+  @init_pending pending ≔ empty
+  @init_attributes attributes ≔ emptyMap
+  @init_phase phase ≔ absent
+  end
+
+  event materialize
+  where
+  @grd_phase phase=absent
+  then
+  @act_dictionary dictionary ≔ convert(missing↦mark)
+  @act_pending pending ≔ membersOf(convert(missing↦mark)↦mark)
+  @act_phase phase ≔ applying
+  end
+
+  event applyMember
+  any member eventObject
+  where
+  @grd_phase phase=applying
+  @grd_member member∈Member
+  @grd_event eventObject∈Event
+  @grd_in inDict(pending↦member)=TRUE
+  @grd_attribute hasAttribute(eventObject↦member)=TRUE
+  then
+  @act_pending pending ≔ drop(pending↦member)
+  @act_attributes attributes ≔ write(attributes↦pairOf(member↦lookup(dictionary↦member)))
+  end
+
+  event skipMember
+  any member eventObject
+  where
+  @grd_phase phase=applying
+  @grd_member member∈Member
+  @grd_event eventObject∈Event
+  @grd_in inDict(pending↦member)=TRUE
+  @grd_attribute hasAttribute(eventObject↦member)=FALSE
+  then
+  @act_pending pending ≔ drop(pending↦member)
+  end
+
+  event finish
+  where
+  @grd_phase phase=applying
+  @grd_empty pending=empty
+  then
+  @act_phase phase ≔ converted
+  end
+
+end

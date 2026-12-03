@@ -1,0 +1,79 @@
+machine ApplyDictionary_flag /* Superposition. appliedFlag is true exactly when the phase is converted. */
+
+refines ApplyDictionary
+
+sees EventDictionary
+
+variables
+  dictionary
+  pending
+  attributes
+  phase
+  appliedFlag
+
+invariants
+  @typing_dictionary dictionary∈Map
+  @typing_pending pending∈Collection
+  @typing_attributes attributes∈Map
+  @typing_phase phase∈Phase
+  @typing_flag appliedFlag∈BOOL
+  @glue phase=converted⇔appliedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_dictionary dictionary ≔ emptyMap
+  @init_pending pending ≔ empty
+  @init_attributes attributes ≔ emptyMap
+  @init_phase phase ≔ absent
+  @init_flag appliedFlag ≔ FALSE
+  end
+
+  event materialize
+  refines materialize
+  where
+  @grd_phase phase=absent
+  then
+  @act_dictionary dictionary ≔ convert(missing↦mark)
+  @act_pending pending ≔ membersOf(convert(missing↦mark)↦mark)
+  @act_phase phase ≔ applying
+  end
+
+  event applyMember
+  refines applyMember
+  any member eventObject
+  where
+  @grd_phase phase=applying
+  @grd_member member∈Member
+  @grd_event eventObject∈Event
+  @grd_in inDict(pending↦member)=TRUE
+  @grd_attribute hasAttribute(eventObject↦member)=TRUE
+  then
+  @act_pending pending ≔ drop(pending↦member)
+  @act_attributes attributes ≔ write(attributes↦pairOf(member↦lookup(dictionary↦member)))
+  end
+
+  event skipMember
+  refines skipMember
+  any member eventObject
+  where
+  @grd_phase phase=applying
+  @grd_member member∈Member
+  @grd_event eventObject∈Event
+  @grd_in inDict(pending↦member)=TRUE
+  @grd_attribute hasAttribute(eventObject↦member)=FALSE
+  then
+  @act_pending pending ≔ drop(pending↦member)
+  end
+
+  event finish
+  refines finish
+  where
+  @grd_phase phase=applying
+  @grd_empty pending=empty
+  then
+  @act_phase phase ≔ converted
+  @act_flag appliedFlag ≔ TRUE
+  end
+
+end

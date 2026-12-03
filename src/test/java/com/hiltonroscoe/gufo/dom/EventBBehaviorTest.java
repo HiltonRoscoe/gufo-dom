@@ -16,20 +16,18 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Camille developments for signal abort, dispatch, construction, the path
  * walks, the abort-algorithm collection, firing's copied return, listener
- * observation, and pre-insert. Qualified names and slot assignment stay
- * recorded.
+ * observation, pre-insert, slot assignment, and dictionary conversion.
+ * Qualified-name validation stays recorded.
  */
 class EventBBehaviorTest {
 
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
-    private static final String SLOTS = "∀n·n∈Slotable⇒assigned(n)";
     private static final Pattern ROW = Pattern.compile(
             "(?m)^(dom:EventB-[A-Za-z0-9_-]+ a ebcov:EventBCoverage ;.*?)(?=^dom:EventB-|\\z)",
             Pattern.DOTALL);
@@ -38,14 +36,16 @@ class EventBBehaviorTest {
     void developmentsMatchTheRegistry() throws Exception {
         String registry = Files.readString(ROOT.resolve("eventb/behavior-coverage.ttl"), StandardCharsets.UTF_8);
         assertTrue(registry.contains("owl:imports <" + VOCABULARY + ">"));
-        assertRejection(SLOTS, registry);
         assertTrue(registry.contains("not-imported https://hiltonroscoe.com/ns/gufo/xml#"));
         assertTrue(registry.contains("returnedValue ≔ dispatchResult"));
         assertTrue(registry.contains("pendingBubble=empty"));
         assertTrue(registry.contains("nonPassive=empty"));
         assertTrue(registry.contains("countOk(pairOf(nodeKind↦parentKind)↦elementChildren(parent↦mark))=TRUE"));
+        assertTrue(registry.contains("slotMap ≔ place(slotMap↦pairOf(slottable↦slot))"));
+        assertTrue(registry.contains("attributes ≔ write(attributes↦pairOf(member↦lookup(dictionary↦member)))"));
         assertFalse(registry.contains("parent∈Document∨parent∈Element"));
         assertFalse(registry.contains("phase ≔ fired"), "firing chooses a boolean phase");
+        assertFalse(registry.contains("∀n·n∈Slotable⇒assigned(n)"));
 
         assertEquals(
                 List.of("phase=pending", "signal∈Signal"),
@@ -77,7 +77,8 @@ class EventBBehaviorTest {
         Set<String> abort = check(registry, ROOT.resolve("eventb/signal-abort"), Set.of(
                 "AbortSignaling.buc", "SignalAbort.bum", "SignalAbort_flag.bum"));
         assertTrue(abort.contains("dom:EventB-abort"));
-        assertTrue(abort.contains("dom:EventB-slot-assignment"));
+        assertTrue(abort.contains("dom:EventB-qualified-name"));
+        assertFalse(abort.contains("dom:EventB-slot-assignment"));
         assertFalse(abort.contains("dom:EventB-dispatch-true"));
 
         Set<String> algorithms = check(registry, ROOT.resolve("eventb/abort-algorithms"), Set.of(
@@ -108,7 +109,7 @@ class EventBBehaviorTest {
         Set<String> construction = check(registry, ROOT.resolve("eventb/event-construction"), Set.of(
                 "EventConstruction.buc", "ConstructEvent.bum", "ConstructEvent_flag.bum"));
         assertTrue(construction.contains("dom:EventB-construct"));
-        assertTrue(construction.contains("dom:EventB-construct-dictionary"));
+        assertFalse(construction.contains("dom:EventB-construct-dictionary"));
 
         Set<String> firing = check(registry, ROOT.resolve("eventb/firing-return"), Set.of(
                 "FiringReturn.buc", "FireEvent.bum", "FireEvent_flag.bum"));
@@ -124,17 +125,25 @@ class EventBBehaviorTest {
         assertTrue(insert.contains("dom:EventB-mutation-validity"));
         assertTrue(insert.contains("dom:EventB-insert-order"));
 
+        Set<String> slots = check(registry, ROOT.resolve("eventb/slot-assignment"), Set.of(
+                "AssignSlots.buc", "AssignSlotables.bum", "AssignSlotables_flag.bum"));
+        assertTrue(slots.contains("dom:EventB-slot-assignment"));
+        assertTrue(slots.contains("dom:EventB-slot-assign-one"));
+        assertTrue(slots.contains("dom:EventB-slot-order"));
+        assertTrue(slots.contains("dom:EventB-qualified-name"));
+
+        Set<String> dictionary = check(registry, ROOT.resolve("eventb/event-dictionary"), Set.of(
+                "EventDictionary.buc", "ApplyDictionary.bum", "ApplyDictionary_flag.bum"));
+        assertTrue(dictionary.contains("dom:EventB-construct-dictionary"));
+        assertTrue(dictionary.contains("dom:EventB-dictionary-apply"));
+        assertTrue(dictionary.contains("dom:EventB-dictionary-materialize"));
+        assertFalse(dictionary.contains("dom:EventB-construct"));
+
         walkAbort();
         walkReturn(true);
         walkReturn(false);
         walkConstruction();
         assertReasonedModulesOmitTheVocabulary();
-    }
-
-    private static void assertRejection(String formula, String registry) {
-        IllegalArgumentException rejected = assertThrows(
-                IllegalArgumentException.class, () -> EventBText.parsePredicate(formula));
-        assertTrue(registry.contains(rejected.getMessage()), rejected.getMessage());
     }
 
     private static Set<String> check(String registry, Path source, Set<String> components) throws Exception {
