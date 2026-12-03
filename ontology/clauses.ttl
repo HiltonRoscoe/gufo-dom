@@ -1,0 +1,784 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/dom#clauses> a owl:Ontology ;
+    dc:title "gUFO-DOM clause manifest"@en ;
+    rdfs:comment "Section ids of the 15 June 2020 review draft. Headings only. Not part of the reasoned ontology."@en .
+
+dom:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "DOM"@en ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf false .
+
+dom:Clause-subtitle a cov:Clause ;
+    cov:clauseNumber "subtitle" ;
+    cov:clauseTitle "Review Draft — Published 15 June 2020"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-contents a cov:Clause ;
+    cov:clauseNumber "contents" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-goals a cov:Clause ;
+    cov:clauseNumber "goals" ;
+    cov:clauseTitle "Goals"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-infrastructure a cov:Clause ;
+    cov:clauseNumber "infrastructure" ;
+    cov:clauseTitle "1. Infrastructure"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-trees a cov:Clause ;
+    cov:clauseNumber "trees" ;
+    cov:clauseTitle "1.1. Trees"@en ;
+    cov:parentClause "infrastructure" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-ordered-sets a cov:Clause ;
+    cov:clauseNumber "ordered-sets" ;
+    cov:clauseTitle "1.2. Ordered sets"@en ;
+    cov:parentClause "infrastructure" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-selectors a cov:Clause ;
+    cov:clauseNumber "selectors" ;
+    cov:clauseTitle "1.3. Selectors"@en ;
+    cov:parentClause "infrastructure" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-namespaces a cov:Clause ;
+    cov:clauseNumber "namespaces" ;
+    cov:clauseTitle "1.4. Namespaces"@en ;
+    cov:parentClause "infrastructure" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-events a cov:Clause ;
+    cov:clauseNumber "events" ;
+    cov:clauseTitle "2. Events"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf false .
+
+dom:Clause-introduction-to-dom-events a cov:Clause ;
+    cov:clauseNumber "introduction-to-dom-events" ;
+    cov:clauseTitle "2.1. Introduction to \"DOM Events\""@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-event a cov:Clause ;
+    cov:clauseNumber "interface-event" ;
+    cov:clauseTitle "2.2. Interface Event"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-window-extensions a cov:Clause ;
+    cov:clauseNumber "interface-window-extensions" ;
+    cov:clauseTitle "2.3. Legacy extensions to the Window interface"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-customevent a cov:Clause ;
+    cov:clauseNumber "interface-customevent" ;
+    cov:clauseTitle "2.4. Interface CustomEvent"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-constructing-events a cov:Clause ;
+    cov:clauseNumber "constructing-events" ;
+    cov:clauseTitle "2.5. Constructing events"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-defining-event-interfaces a cov:Clause ;
+    cov:clauseNumber "defining-event-interfaces" ;
+    cov:clauseTitle "2.6. Defining event interfaces"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-eventtarget a cov:Clause ;
+    cov:clauseNumber "interface-eventtarget" ;
+    cov:clauseTitle "2.7. Interface EventTarget"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-observing-event-listeners a cov:Clause ;
+    cov:clauseNumber "observing-event-listeners" ;
+    cov:clauseTitle "2.8. Observing event listeners"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-dispatching-events a cov:Clause ;
+    cov:clauseNumber "dispatching-events" ;
+    cov:clauseTitle "2.9. Dispatching events"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-firing-events a cov:Clause ;
+    cov:clauseNumber "firing-events" ;
+    cov:clauseTitle "2.10. Firing events"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-action-versus-occurance a cov:Clause ;
+    cov:clauseNumber "action-versus-occurance" ;
+    cov:clauseTitle "2.11. Action versus occurrence"@en ;
+    cov:parentClause "events" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-aborting-ongoing-activities a cov:Clause ;
+    cov:clauseNumber "aborting-ongoing-activities" ;
+    cov:clauseTitle "3. Aborting ongoing activities"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-abortcontroller a cov:Clause ;
+    cov:clauseNumber "interface-abortcontroller" ;
+    cov:clauseTitle "3.1. Interface AbortController"@en ;
+    cov:parentClause "aborting-ongoing-activities" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-AbortSignal a cov:Clause ;
+    cov:clauseNumber "interface-AbortSignal" ;
+    cov:clauseTitle "3.2. Interface AbortSignal"@en ;
+    cov:parentClause "aborting-ongoing-activities" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-abortcontroller-api-integration a cov:Clause ;
+    cov:clauseNumber "abortcontroller-api-integration" ;
+    cov:clauseTitle "3.3. Using AbortController and AbortSignal objects in APIs"@en ;
+    cov:parentClause "aborting-ongoing-activities" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-nodes a cov:Clause ;
+    cov:clauseNumber "nodes" ;
+    cov:clauseTitle "4. Nodes"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf false .
+
+dom:Clause-introduction-to-the-dom a cov:Clause ;
+    cov:clauseNumber "introduction-to-the-dom" ;
+    cov:clauseTitle "4.1. Introduction to \"The DOM\""@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-node-trees a cov:Clause ;
+    cov:clauseNumber "node-trees" ;
+    cov:clauseTitle "4.2. Node tree"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-document-trees a cov:Clause ;
+    cov:clauseNumber "document-trees" ;
+    cov:clauseTitle "4.2.1. Document tree"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-shadow-trees a cov:Clause ;
+    cov:clauseNumber "shadow-trees" ;
+    cov:clauseTitle "4.2.2. Shadow tree"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-shadow-tree-slots a cov:Clause ;
+    cov:clauseNumber "shadow-tree-slots" ;
+    cov:clauseTitle "4.2.2.1. Slots"@en ;
+    cov:parentClause "shadow-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-light-tree-slotables a cov:Clause ;
+    cov:clauseNumber "light-tree-slotables" ;
+    cov:clauseTitle "4.2.2.2. Slottables"@en ;
+    cov:parentClause "shadow-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-finding-slots-and-slotables a cov:Clause ;
+    cov:clauseNumber "finding-slots-and-slotables" ;
+    cov:clauseTitle "4.2.2.3. Finding slots and slottables"@en ;
+    cov:parentClause "shadow-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-assigning-slotables-and-slots a cov:Clause ;
+    cov:clauseNumber "assigning-slotables-and-slots" ;
+    cov:clauseTitle "4.2.2.4. Assigning slottables and slots"@en ;
+    cov:parentClause "shadow-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-signaling-slot-change a cov:Clause ;
+    cov:clauseNumber "signaling-slot-change" ;
+    cov:clauseTitle "4.2.2.5. Signaling slot change"@en ;
+    cov:parentClause "shadow-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-mutation-algorithms a cov:Clause ;
+    cov:clauseNumber "mutation-algorithms" ;
+    cov:clauseTitle "4.2.3. Mutation algorithms"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-nonelementparentnode a cov:Clause ;
+    cov:clauseNumber "interface-nonelementparentnode" ;
+    cov:clauseTitle "4.2.4. Mixin NonElementParentNode"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-mixin-documentorshadowroot a cov:Clause ;
+    cov:clauseNumber "mixin-documentorshadowroot" ;
+    cov:clauseTitle "4.2.5. Mixin DocumentOrShadowRoot"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-parentnode a cov:Clause ;
+    cov:clauseNumber "interface-parentnode" ;
+    cov:clauseTitle "4.2.6. Mixin ParentNode"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-nondocumenttypechildnode a cov:Clause ;
+    cov:clauseNumber "interface-nondocumenttypechildnode" ;
+    cov:clauseTitle "4.2.7. Mixin NonDocumentTypeChildNode"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-childnode a cov:Clause ;
+    cov:clauseNumber "interface-childnode" ;
+    cov:clauseTitle "4.2.8. Mixin ChildNode"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-mixin-slotable a cov:Clause ;
+    cov:clauseNumber "mixin-slotable" ;
+    cov:clauseTitle "4.2.9. Mixin Slottable"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-old-style-collections a cov:Clause ;
+    cov:clauseNumber "old-style-collections" ;
+    cov:clauseTitle "4.2.10. Old-style collections: NodeList and HTMLCollection"@en ;
+    cov:parentClause "node-trees" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-nodelist a cov:Clause ;
+    cov:clauseNumber "interface-nodelist" ;
+    cov:clauseTitle "4.2.10.1. Interface NodeList"@en ;
+    cov:parentClause "old-style-collections" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-htmlcollection a cov:Clause ;
+    cov:clauseNumber "interface-htmlcollection" ;
+    cov:clauseTitle "4.2.10.2. Interface HTMLCollection"@en ;
+    cov:parentClause "old-style-collections" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-mutation-observers a cov:Clause ;
+    cov:clauseNumber "mutation-observers" ;
+    cov:clauseTitle "4.3. Mutation observers"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-mutationobserver a cov:Clause ;
+    cov:clauseNumber "interface-mutationobserver" ;
+    cov:clauseTitle "4.3.1. Interface MutationObserver"@en ;
+    cov:parentClause "mutation-observers" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-queueing-a-mutation-record a cov:Clause ;
+    cov:clauseNumber "queueing-a-mutation-record" ;
+    cov:clauseTitle "4.3.2. Queuing a mutation record"@en ;
+    cov:parentClause "mutation-observers" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-mutationrecord a cov:Clause ;
+    cov:clauseNumber "interface-mutationrecord" ;
+    cov:clauseTitle "4.3.3. Interface MutationRecord"@en ;
+    cov:parentClause "mutation-observers" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-garbage-collection a cov:Clause ;
+    cov:clauseNumber "garbage-collection" ;
+    cov:clauseTitle "4.3.4. Garbage collection"@en ;
+    cov:parentClause "mutation-observers" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-node a cov:Clause ;
+    cov:clauseNumber "interface-node" ;
+    cov:clauseTitle "4.4. Interface Node"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-document a cov:Clause ;
+    cov:clauseNumber "interface-document" ;
+    cov:clauseTitle "4.5. Interface Document"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-domimplementation a cov:Clause ;
+    cov:clauseNumber "interface-domimplementation" ;
+    cov:clauseTitle "4.5.1. Interface DOMImplementation"@en ;
+    cov:parentClause "interface-document" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-documenttype a cov:Clause ;
+    cov:clauseNumber "interface-documenttype" ;
+    cov:clauseTitle "4.6. Interface DocumentType"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-documentfragment a cov:Clause ;
+    cov:clauseNumber "interface-documentfragment" ;
+    cov:clauseTitle "4.7. Interface DocumentFragment"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-shadowroot a cov:Clause ;
+    cov:clauseNumber "interface-shadowroot" ;
+    cov:clauseTitle "4.8. Interface ShadowRoot"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-element a cov:Clause ;
+    cov:clauseNumber "interface-element" ;
+    cov:clauseTitle "4.9. Interface Element"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-namednodemap a cov:Clause ;
+    cov:clauseNumber "interface-namednodemap" ;
+    cov:clauseTitle "4.9.1. Interface NamedNodeMap"@en ;
+    cov:parentClause "interface-element" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-attr a cov:Clause ;
+    cov:clauseNumber "interface-attr" ;
+    cov:clauseTitle "4.9.2. Interface Attr"@en ;
+    cov:parentClause "interface-element" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-characterdata a cov:Clause ;
+    cov:clauseNumber "interface-characterdata" ;
+    cov:clauseTitle "4.10. Interface CharacterData"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-text a cov:Clause ;
+    cov:clauseNumber "interface-text" ;
+    cov:clauseTitle "4.11. Interface Text"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-cdatasection a cov:Clause ;
+    cov:clauseNumber "interface-cdatasection" ;
+    cov:clauseTitle "4.12. Interface CDATASection"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-processinginstruction a cov:Clause ;
+    cov:clauseNumber "interface-processinginstruction" ;
+    cov:clauseTitle "4.13. Interface ProcessingInstruction"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-comment a cov:Clause ;
+    cov:clauseNumber "interface-comment" ;
+    cov:clauseTitle "4.14. Interface Comment"@en ;
+    cov:parentClause "nodes" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-ranges a cov:Clause ;
+    cov:clauseNumber "ranges" ;
+    cov:clauseTitle "5. Ranges"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf false .
+
+dom:Clause-introduction-to-dom-ranges a cov:Clause ;
+    cov:clauseNumber "introduction-to-dom-ranges" ;
+    cov:clauseTitle "5.1. Introduction to \"DOM Ranges\""@en ;
+    cov:parentClause "ranges" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-boundary-points a cov:Clause ;
+    cov:clauseNumber "boundary-points" ;
+    cov:clauseTitle "5.2. Boundary points"@en ;
+    cov:parentClause "ranges" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-abstractrange a cov:Clause ;
+    cov:clauseNumber "interface-abstractrange" ;
+    cov:clauseTitle "5.3. Interface AbstractRange"@en ;
+    cov:parentClause "ranges" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-staticrange a cov:Clause ;
+    cov:clauseNumber "interface-staticrange" ;
+    cov:clauseTitle "5.4. Interface StaticRange"@en ;
+    cov:parentClause "ranges" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-range a cov:Clause ;
+    cov:clauseNumber "interface-range" ;
+    cov:clauseTitle "5.5. Interface Range"@en ;
+    cov:parentClause "ranges" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-traversal a cov:Clause ;
+    cov:clauseNumber "traversal" ;
+    cov:clauseTitle "6. Traversal"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-nodeiterator a cov:Clause ;
+    cov:clauseNumber "interface-nodeiterator" ;
+    cov:clauseTitle "6.1. Interface NodeIterator"@en ;
+    cov:parentClause "traversal" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-treewalker a cov:Clause ;
+    cov:clauseNumber "interface-treewalker" ;
+    cov:clauseTitle "6.2. Interface TreeWalker"@en ;
+    cov:parentClause "traversal" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-nodefilter a cov:Clause ;
+    cov:clauseNumber "interface-nodefilter" ;
+    cov:clauseTitle "6.3. Interface NodeFilter"@en ;
+    cov:parentClause "traversal" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-sets a cov:Clause ;
+    cov:clauseNumber "sets" ;
+    cov:clauseTitle "7. Sets"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-domtokenlist a cov:Clause ;
+    cov:clauseNumber "interface-domtokenlist" ;
+    cov:clauseTitle "7.1. Interface DOMTokenList"@en ;
+    cov:parentClause "sets" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-xpath a cov:Clause ;
+    cov:clauseNumber "xpath" ;
+    cov:clauseTitle "8. XPath"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-xpathresult a cov:Clause ;
+    cov:clauseNumber "interface-xpathresult" ;
+    cov:clauseTitle "8.1. Interface XPathResult"@en ;
+    cov:parentClause "xpath" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-xpathexpression a cov:Clause ;
+    cov:clauseNumber "interface-xpathexpression" ;
+    cov:clauseTitle "8.2. Interface XPathExpression"@en ;
+    cov:parentClause "xpath" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-mixin-xpathevaluatorbase a cov:Clause ;
+    cov:clauseNumber "mixin-xpathevaluatorbase" ;
+    cov:clauseTitle "8.3. Mixin XPathEvaluatorBase"@en ;
+    cov:parentClause "xpath" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-interface-xpathevaluator a cov:Clause ;
+    cov:clauseNumber "interface-xpathevaluator" ;
+    cov:clauseTitle "8.4. Interface XPathEvaluator"@en ;
+    cov:parentClause "xpath" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-historical a cov:Clause ;
+    cov:clauseNumber "historical" ;
+    cov:clauseTitle "9. Historical"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-dom-events-changes a cov:Clause ;
+    cov:clauseNumber "dom-events-changes" ;
+    cov:clauseTitle "9.1. DOM Events"@en ;
+    cov:parentClause "historical" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-dom-core-changes a cov:Clause ;
+    cov:clauseNumber "dom-core-changes" ;
+    cov:clauseTitle "9.2. DOM Core"@en ;
+    cov:parentClause "historical" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-dom-ranges-changes a cov:Clause ;
+    cov:clauseNumber "dom-ranges-changes" ;
+    cov:clauseTitle "9.3. DOM Ranges"@en ;
+    cov:parentClause "historical" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-dom-traversal-changes a cov:Clause ;
+    cov:clauseNumber "dom-traversal-changes" ;
+    cov:clauseTitle "9.4. DOM Traversal"@en ;
+    cov:parentClause "historical" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-acks a cov:Clause ;
+    cov:clauseNumber "acks" ;
+    cov:clauseTitle "Acknowledgments"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-ipr a cov:Clause ;
+    cov:clauseNumber "ipr" ;
+    cov:clauseTitle "Intellectual property rights"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-index a cov:Clause ;
+    cov:clauseNumber "index" ;
+    cov:clauseTitle "Index"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf false .
+
+dom:Clause-index-defined-here a cov:Clause ;
+    cov:clauseNumber "index-defined-here" ;
+    cov:clauseTitle "Terms defined by this specification"@en ;
+    cov:parentClause "index" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-index-defined-elsewhere a cov:Clause ;
+    cov:clauseNumber "index-defined-elsewhere" ;
+    cov:clauseTitle "Terms defined by reference"@en ;
+    cov:parentClause "index" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle "References"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf false .
+
+dom:Clause-normative a cov:Clause ;
+    cov:clauseNumber "normative" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:parentClause "references" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .
+
+dom:Clause-informative a cov:Clause ;
+    cov:clauseNumber "informative" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:parentClause "references" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-idl-index a cov:Clause ;
+    cov:clauseNumber "idl-index" ;
+    cov:clauseTitle "IDL Index"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative false ;
+    cov:isLeaf true .
+
+dom:Clause-w3c-rec a cov:Clause ;
+    cov:clauseNumber "w3c-rec" ;
+    cov:clauseTitle "W3C Recommendation Status"@en ;
+    cov:parentClause "title" ;
+    cov:owningPhase "P1" ;
+    cov:isNormative true ;
+    cov:isLeaf true .

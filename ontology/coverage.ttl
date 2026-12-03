@@ -1,0 +1,474 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/dom#coverage> a owl:Ontology ;
+    dc:title "gUFO-DOM clause coverage"@en ;
+    rdfs:comment "One entry per leaf of the 15 June 2020 review draft. Not part of the reasoned ontology."@en .
+
+dom:Coverage-subtitle a cov:ClauseCoverage ;
+    cov:clauseNumber "subtitle" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:june2020ReviewDraft .
+
+dom:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:DomLanguage .
+
+dom:Coverage-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is the table of contents. The sections it lists are the other leaves. It adds no class."@en .
+
+dom:Coverage-goals a cov:ClauseCoverage ;
+    cov:clauseNumber "goals" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:DomLanguage .
+
+dom:Coverage-infrastructure a cov:ClauseCoverage ;
+    cov:clauseNumber "infrastructure" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1 names Infra, Encoding, Selectors, Web IDL, XML, and Namespaces as the sources of the terms it uses. Those terms stay with their owners. This leaf does not declare an Infra class or a Web IDL class."@en .
+
+dom:Coverage-trees a cov:ClauseCoverage ;
+    cov:clauseNumber "trees" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:ParentChild .
+
+dom:Coverage-ordered-sets a cov:ClauseCoverage ;
+    cov:clauseNumber "ordered-sets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered-set, map, and set operations are step-by-step procedures. OWL 2 DL does not state that procedure. Infra owns the abstract data types, and no Infra ontology is imported."@en .
+
+dom:Coverage-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "selectors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Parsing and matching a selector belong to Selectors Level 4. gufo-selectors is a wave-10 sibling and is not on main, so this module does not import https://hiltonroscoe.com/ns/gufo/selectors# and does not declare a selector class."@en .
+
+dom:Coverage-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "namespaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:QualifiedNameValidation ,
+        dom:NamespaceError ,
+        dom:InvalidCharacterError .
+
+dom:Coverage-introduction-to-dom-events a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction-to-dom-events" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:EventObject .
+
+dom:Coverage-interface-event a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-event" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:EventObject .
+
+dom:Coverage-interface-window-extensions a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-window-extensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Window is defined by the HTML Standard. gufo-html is a wave-10 sibling and is not on main, so this module does not import https://hiltonroscoe.com/ns/gufo/html# and does not declare a Window class."@en .
+
+dom:Coverage-interface-customevent a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-customevent" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:CustomEvent .
+
+dom:Coverage-constructing-events a cov:ClauseCoverage ;
+    cov:clauseNumber "constructing-events" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Constructing an event object is an ordered initialization procedure. OWL 2 DL does not state that procedure. The object that is initialized is dom:EventObject."@en .
+
+dom:Coverage-defining-event-interfaces a cov:ClauseCoverage ;
+    cov:clauseNumber "defining-event-interfaces" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section advises other specifications on how to define an event interface. It adds no class beyond dom:EventObject and dom:CustomEvent."@en .
+
+dom:Coverage-interface-eventtarget a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-eventtarget" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:EventTarget ,
+        dom:EventListener .
+
+dom:Coverage-observing-event-listeners a cov:ClauseCoverage ;
+    cov:clauseNumber "observing-event-listeners" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Adding and removing listeners is an ordered update of a listener list. OWL 2 DL does not state that procedure. The listener is dom:EventListener."@en .
+
+dom:Coverage-dispatching-events a cov:ClauseCoverage ;
+    cov:clauseNumber "dispatching-events" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:EventDispatch .
+
+dom:Coverage-firing-events a cov:ClauseCoverage ;
+    cov:clauseNumber "firing-events" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:EventFiring .
+
+dom:Coverage-action-versus-occurance a cov:ClauseCoverage ;
+    cov:clauseNumber "action-versus-occurance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section distinguishes an action from an occurrence in prose. Dispatch stays dom:EventDispatch. The prose distinction is not a second event class."@en .
+
+dom:Coverage-aborting-ongoing-activities a cov:ClauseCoverage ;
+    cov:clauseNumber "aborting-ongoing-activities" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:AbortController ,
+        dom:Abort .
+
+dom:Coverage-interface-abortcontroller a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-abortcontroller" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:AbortController ,
+        dom:Abort .
+
+dom:Coverage-interface-AbortSignal a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-AbortSignal" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:AbortSignal .
+
+dom:Coverage-abortcontroller-api-integration a cov:ClauseCoverage ;
+    cov:clauseNumber "abortcontroller-api-integration" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section tells other APIs how to honor an abort signal. Those APIs are not this document. The signal is dom:AbortSignal and the controller is dom:AbortController."@en .
+
+dom:Coverage-introduction-to-the-dom a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction-to-the-dom" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Node .
+
+dom:Coverage-node-trees a cov:ClauseCoverage ;
+    cov:clauseNumber "node-trees" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A node tree is an ordered sequence of children whose allowed kinds depend on the parent kind. OWL 2 DL does not state that ordered, kind-specific sequence. The five tree-node subkinds are the classes on the interface leaves."@en .
+
+dom:Coverage-document-trees a cov:ClauseCoverage ;
+    cov:clauseNumber "document-trees" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Document ,
+        dom:XMLDocument .
+
+dom:Coverage-shadow-trees a cov:ClauseCoverage ;
+    cov:clauseNumber "shadow-trees" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:ShadowRoot ,
+        dom:ShadowHost .
+
+dom:Coverage-shadow-tree-slots a cov:ClauseCoverage ;
+    cov:clauseNumber "shadow-tree-slots" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Slot .
+
+dom:Coverage-light-tree-slotables a cov:ClauseCoverage ;
+    cov:clauseNumber "light-tree-slotables" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Slotable .
+
+dom:Coverage-finding-slots-and-slotables a cov:ClauseCoverage ;
+    cov:clauseNumber "finding-slots-and-slotables" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Finding a slot for a slotable is an ordered walk of a shadow tree. OWL 2 DL does not state that walk. The slot role is dom:Slot and the slotable role is dom:Slotable."@en .
+
+dom:Coverage-assigning-slotables-and-slots a cov:ClauseCoverage ;
+    cov:clauseNumber "assigning-slotables-and-slots" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Assigning slottables is an ordered update of a shadow tree. OWL 2 DL does not state that update. The roles are dom:Slot and dom:Slotable."@en .
+
+dom:Coverage-signaling-slot-change a cov:ClauseCoverage ;
+    cov:clauseNumber "signaling-slot-change" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Signaling a slot change is an ordered notification after an assignment. OWL 2 DL does not state that notification. The slot role is dom:Slot."@en .
+
+dom:Coverage-mutation-algorithms a cov:ClauseCoverage ;
+    cov:clauseNumber "mutation-algorithms" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:TreeMutation .
+
+dom:Coverage-interface-nonelementparentnode a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-nonelementparentnode" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a Web IDL mixin included into host interfaces. A mixin is not an OWL class that preserves the host stereotype. The hosts are dom:Document and dom:DocumentFragment."@en .
+
+dom:Coverage-mixin-documentorshadowroot a cov:ClauseCoverage ;
+    cov:clauseNumber "mixin-documentorshadowroot" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a Web IDL mixin included into a document and a shadow root. A mixin is not an OWL class that preserves the host stereotype. The hosts are dom:Document and dom:ShadowRoot."@en .
+
+dom:Coverage-interface-parentnode a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-parentnode" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a Web IDL mixin included into parent nodes. A mixin is not an OWL class that preserves the host stereotype. The hosts are dom:Document, dom:DocumentFragment, and dom:Element."@en .
+
+dom:Coverage-interface-nondocumenttypechildnode a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-nondocumenttypechildnode" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a Web IDL mixin included into child nodes other than a document type. A mixin is not an OWL class that preserves the host stereotype. The hosts are the element and character-data subkinds."@en .
+
+dom:Coverage-interface-childnode a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-childnode" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a Web IDL mixin included into child nodes. A mixin is not an OWL class that preserves the host stereotype. The hosts are the tree-node subkinds that can be children."@en .
+
+dom:Coverage-mixin-slotable a cov:ClauseCoverage ;
+    cov:clauseNumber "mixin-slotable" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section is a Web IDL mixin included into slottables. A mixin is not an OWL class that preserves the host stereotype. The role is dom:Slotable."@en .
+
+dom:Coverage-old-style-collections a cov:ClauseCoverage ;
+    cov:clauseNumber "old-style-collections" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:LiveCollection ,
+        dom:StaticCollection .
+
+dom:Coverage-interface-nodelist a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-nodelist" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:NodeList .
+
+dom:Coverage-interface-htmlcollection a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-htmlcollection" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:HTMLCollection .
+
+dom:Coverage-mutation-observers a cov:ClauseCoverage ;
+    cov:clauseNumber "mutation-observers" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Delivering mutation records on a microtask is an HTML agent procedure. gufo-html is not on main and is not imported. The observer is dom:MutationObserver and the record is dom:MutationRecord."@en .
+
+dom:Coverage-interface-mutationobserver a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-mutationobserver" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:MutationObserver .
+
+dom:Coverage-queueing-a-mutation-record a cov:ClauseCoverage ;
+    cov:clauseNumber "queueing-a-mutation-record" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Queuing a mutation record is an ordered append onto an observer list. OWL 2 DL does not state that append. The record is dom:MutationRecord."@en .
+
+dom:Coverage-interface-mutationrecord a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-mutationrecord" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:MutationRecord .
+
+dom:Coverage-garbage-collection a cov:ClauseCoverage ;
+    cov:clauseNumber "garbage-collection" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Reachability for garbage collection is not an OWL 2 DL class axiom. The nodes that can be reached are the tree-node subkinds and dom:Attr."@en .
+
+dom:Coverage-interface-node a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-node" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Node .
+
+dom:Coverage-interface-document a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-document" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Document ,
+        dom:XMLDocument .
+
+dom:Coverage-interface-domimplementation a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-domimplementation" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:DOMImplementation .
+
+dom:Coverage-interface-documenttype a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-documenttype" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:DocumentTypeNode .
+
+dom:Coverage-interface-documentfragment a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-documentfragment" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:DocumentFragment .
+
+dom:Coverage-interface-shadowroot a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-shadowroot" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:ShadowRoot ,
+        dom:ShadowHost .
+
+dom:Coverage-interface-element a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Element .
+
+dom:Coverage-interface-namednodemap a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-namednodemap" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:NamedNodeMap .
+
+dom:Coverage-interface-attr a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-attr" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Attr .
+
+dom:Coverage-interface-characterdata a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-characterdata" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:CharacterData .
+
+dom:Coverage-interface-text a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-text" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Text .
+
+dom:Coverage-interface-cdatasection a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-cdatasection" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:CDATASection .
+
+dom:Coverage-interface-processinginstruction a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-processinginstruction" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:ProcessingInstruction .
+
+dom:Coverage-interface-comment a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-comment" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:Comment .
+
+dom:Coverage-introduction-to-dom-ranges a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction-to-dom-ranges" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:AbstractRange .
+
+dom:Coverage-boundary-points a cov:ClauseCoverage ;
+    cov:clauseNumber "boundary-points" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:BoundaryPoint .
+
+dom:Coverage-interface-abstractrange a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-abstractrange" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:AbstractRange .
+
+dom:Coverage-interface-staticrange a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-staticrange" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:StaticRange .
+
+dom:Coverage-interface-range a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-range" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:LiveRange .
+
+dom:Coverage-traversal a cov:ClauseCoverage ;
+    cov:clauseNumber "traversal" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Traversal is a filter callback with an active flag and an ordered walk. OWL 2 DL does not state that walk. The iterator is dom:NodeIterator, the walker is dom:TreeWalker, and the filter is dom:NodeFilter."@en .
+
+dom:Coverage-interface-nodeiterator a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-nodeiterator" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:NodeIterator .
+
+dom:Coverage-interface-treewalker a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-treewalker" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:TreeWalker .
+
+dom:Coverage-interface-nodefilter a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-nodefilter" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:NodeFilter .
+
+dom:Coverage-sets a cov:ClauseCoverage ;
+    cov:clauseNumber "sets" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section remarks that the legacy name of a token list is not a second interface. The list is dom:DOMTokenList."@en .
+
+dom:Coverage-interface-domtokenlist a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-domtokenlist" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:DOMTokenList .
+
+dom:Coverage-xpath a cov:ClauseCoverage ;
+    cov:clauseNumber "xpath" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The review draft says the XPath interface definitions are incomplete, and the W3C status marks them non-normative. XPath 1.0 stays at https://hiltonroscoe.com/ns/gufo/xpath10#. This module does not import that ontology and does not declare an expression, result, or evaluator class."@en .
+
+dom:Coverage-interface-xpathresult a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-xpathresult" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPathResult is one of the incomplete host interfaces. The W3C status marks it non-normative. The result of an XPath 1.0 expression stays in https://hiltonroscoe.com/ns/gufo/xpath10#. This module does not declare it."@en .
+
+dom:Coverage-interface-xpathexpression a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-xpathexpression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPathExpression is one of the incomplete host interfaces. The W3C status marks it non-normative. xpath:Expression stays in https://hiltonroscoe.com/ns/gufo/xpath10#. This module does not declare it and does not import that ontology."@en .
+
+dom:Coverage-mixin-xpathevaluatorbase a cov:ClauseCoverage ;
+    cov:clauseNumber "mixin-xpathevaluatorbase" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPathEvaluatorBase is an incomplete Web IDL mixin, and the W3C status marks it non-normative. A mixin is not an OWL class. The evaluator stays with XPath 1.0 and is not declared here."@en .
+
+dom:Coverage-interface-xpathevaluator a cov:ClauseCoverage ;
+    cov:clauseNumber "interface-xpathevaluator" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XPathEvaluator is one of the incomplete host interfaces. The W3C status marks it non-normative. This module does not import https://hiltonroscoe.com/ns/gufo/xpath10# and does not declare an evaluator class."@en .
+
+dom:Coverage-historical a cov:ClauseCoverage ;
+    cov:clauseNumber "historical" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9 is a changelog of interfaces the review draft removes, including Entity, EntityReference, Notation, and MutationEvent. Declaring those interfaces would contradict the review draft."@en .
+
+dom:Coverage-dom-events-changes a cov:ClauseCoverage ;
+    cov:clauseNumber "dom-events-changes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf lists event-model removals, including mutation events. Declaring a mutation-event interface would contradict the review draft. Dispatch remains dom:EventDispatch."@en .
+
+dom:Coverage-dom-core-changes a cov:ClauseCoverage ;
+    cov:clauseNumber "dom-core-changes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf lists core removals, including Entity, EntityReference, and Notation. Declaring those interfaces would contradict the review draft."@en .
+
+dom:Coverage-dom-ranges-changes a cov:ClauseCoverage ;
+    cov:clauseNumber "dom-ranges-changes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf lists range-model removals. The range object that remains is dom:LiveRange. A removed range interface is not declared."@en .
+
+dom:Coverage-dom-traversal-changes a cov:ClauseCoverage ;
+    cov:clauseNumber "dom-traversal-changes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf lists traversal removals. The iterator and the walker that remain are dom:NodeIterator and dom:TreeWalker. A removed traversal interface is not declared."@en .
+
+dom:Coverage-acks a cov:ClauseCoverage ;
+    cov:clauseNumber "acks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf names contributors. A credit is not a node, an event, or a language class."@en .
+
+dom:Coverage-ipr a cov:ClauseCoverage ;
+    cov:clauseNumber "ipr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is the intellectual-property notice for the review draft. It adds no class."@en .
+
+dom:Coverage-index-defined-here a cov:ClauseCoverage ;
+    cov:clauseNumber "index-defined-here" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is an index of names defined in the review draft. Each name is the class or the recorded rationale of its own leaf."@en .
+
+dom:Coverage-index-defined-elsewhere a cov:ClauseCoverage ;
+    cov:clauseNumber "index-defined-elsewhere" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is an index of names defined by other specifications. Those names stay with their owners and are the citation rows."@en .
+
+dom:Coverage-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative bibliography is the citation individuals in ontology/references.ttl. A bibliography entry is not a domain class in the reasoned module."@en .
+
+dom:Coverage-informative a cov:ClauseCoverage ;
+    cov:clauseNumber "informative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The informative bibliography is the citation individuals in ontology/references.ttl. A bibliography entry is not a domain class in the reasoned module."@en .
+
+dom:Coverage-idl-index a cov:ClauseCoverage ;
+    cov:clauseNumber "idl-index" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf repeats the IDL already introduced by the interface leaves. It adds no class."@en .
+
+dom:Coverage-w3c-rec a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-rec" ;
+    cov:status "encoded" ;
+    cov:addressedBy dom:june2020ReviewDraft .

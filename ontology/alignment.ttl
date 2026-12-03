@@ -1,0 +1,37 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T5 for XML and for XPath, and the infoset is not cited by the review draft.
+# This module does not owl:imports those ontologies and does not subclass
+# their classes. markup:alignsWith is declared in gufo-markup. It is not
+# declared again here.
+#
+# xml1:Document. This owner axiom is false: exactly one document element,
+# exactly one document type, and XML well-formedness.
+# xml1:Element. This owner axiom is false: exactly one xml1:ElementType.
+# xml1:Attribute. This owner axiom is false: an attribute is not a node.
+# infoset items. This owner axiom is false: an item is an abstract
+# description of an XML document, and a DOM node may be HTML.
+# xpath:Node. This owner axiom is false: an XPath tree node comes from a
+# namespace-conformant XML source and is not a live HTML node.
+
+<https://hiltonroscoe.com/ns/gufo/dom#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/dom#> ;
+    dc:title "gUFO-DOM alignment"@en ;
+    rdfs:comment "Alignment only. Same idea, different constraints. Not an import and not a subclass."@en .
+
+dom:Document markup:alignsWith xml1:Document .
+dom:Document markup:alignsWith infoset:DocumentInformationItem .
+dom:Element markup:alignsWith xml1:Element .
+dom:Element markup:alignsWith infoset:ElementInformationItem .
+dom:Attr markup:alignsWith xml1:Attribute .
+dom:Attr markup:alignsWith infoset:AttributeInformationItem .
+dom:Node markup:alignsWith xpath:Node .
+dom:TreeNode markup:alignsWith xpath:TreeNode .
+dom:Attr markup:alignsWith xpath:QualifierNode .

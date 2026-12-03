@@ -1,0 +1,469 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+skos:definition a owl:AnnotationProperty .
+
+# Reference rows, before the axioms. Particular, then stereotype, on every class.
+# The edition strings and the tests are the spine comment and docs/clause-map.md.
+#
+# XML 1.0 Fifth Edition, 26 November 2008. T5. Related, different identity.
+# This owner axiom is false of dom:Document: xml1:Document has exactly one
+# document element and exactly one document type, and it is well-formed XML.
+# This owner axiom is false of dom:Element: xml1:Element has exactly one
+# xml1:ElementType. This owner axiom is false of dom:Attr: xml1:Attribute is
+# not a node, and xml1:RootElement has no parent. Not a subclass. Not an import.
+#
+# Namespaces in XML 1.0 Third Edition, 8 December 2009. T5 does not import.
+# A namespace-well-formed element is an XML element. That axiom is already
+# false here. No subclass of xmlns:ExpandedName. The check is an event.
+#
+# XPath 1.0, 16 November 1999. T4. The host interfaces are incomplete and
+# non-normative in the W3C status. No XPath class is declared. Not an import.
+# This owner axiom is false of dom:Node: an XPath tree node is built from a
+# namespace-conformant XML source and is not a live HTML node.
+#
+# Infoset Second Edition, 4 February 2004. The review draft does not cite it.
+# This owner axiom is false of dom:Node: an information item is an abstract
+# description of an XML document. Not an import. No infoset class is declared.
+#
+# HTML and Selectors Level 4. Wave-10 siblings, not on main. Citation only.
+# No Window class and no selector class.
+#
+# DOM Level 3 Core, 7 April 2004. T4. Removed interfaces are not redeclared.
+# DOM Level 3 Load and Save and DOM Level 3 Validation are not incorporated.
+
+<https://hiltonroscoe.com/ns/gufo/dom#model> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/dom#> ;
+    dc:title "gUFO-DOM node, event, and tree model"@en ;
+    rdfs:comment "Domain module for the 15 June 2020 review draft. The spine imports gUFO and markup only."@en .
+
+# ---------------------------------------------------------------------------
+# Language
+# ---------------------------------------------------------------------------
+
+dom:DomLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "DOM language"@en ;
+    skos:definition "The rule-set for events, aborting, and node trees in this review draft. The publication that states the rules is an object."@en ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseNumber "goals" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The language is not the recommendation object and not an XML grammar."@en .
+
+# ---------------------------------------------------------------------------
+# Targets and nodes
+# ---------------------------------------------------------------------------
+
+dom:EventTarget a owl:Class , gufo:Category ;
+    rdfs:label "event target"@en ;
+    skos:definition "A category of objects at which an event object can be dispatched. Nodes are event targets. An abort signal is an event target and is not a node."@en ;
+    cov:clauseNumber "interface-eventtarget" ;
+    rdfs:comment "Category. Direct subclasses name an object and, through the node category, an intrinsic mode. The category is not a kind."@en .
+
+dom:Node a owl:Class , gufo:Category ;
+    rdfs:subClassOf dom:EventTarget ;
+    rdfs:label "node"@en ;
+    skos:definition "A category of the node interface. Tree participants are functional complexes. An attribute is an intrinsic mode and is not a child in the node tree."@en ;
+    cov:clauseNumber "introduction-to-the-dom" ;
+    cov:clauseNumber "interface-node" ;
+    rdfs:comment "Category over dom:TreeNode and dom:Attr. Not a subclass of xml1:Element, xml1:Document, xpath:Node, or an infoset item. The interface is abstract: it is not itself a node kind."@en .
+
+dom:TreeNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf dom:Node , gufo:FunctionalComplex ;
+    owl:disjointWith dom:Attr ;
+    rdfs:label "tree node"@en ;
+    skos:definition "A node that participates in a node tree: a document, a document type, a document fragment, an element, or character data."@en ;
+    cov:clauseNumber "node-trees" ;
+    rdfs:comment "Kind of functional complex under the node category. The five subkinds are disjoint. An attribute is not one of them."@en .
+
+dom:Attr a owl:Class , gufo:Kind ;
+    rdfs:subClassOf dom:Node , gufo:IntrinsicMode ;
+    owl:disjointWith dom:Element ;
+    rdfs:label "attribute"@en ;
+    skos:definition "A named intrinsic mode that implements the node interface and inheres in at most one element. It is not a child of that element."@en ;
+    cov:clauseNumber "interface-attr" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. This owner axiom is false: xml1:Attribute is not a node. The edition test does not make this a subclass. A detached attribute has no owner element, so inhering in an element is not a class axiom."@en .
+
+dom:Document a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:TreeNode ;
+    rdfs:label "document"@en ;
+    skos:definition "A tree node that can be the root of a document tree. It may have no element child and no document type."@en ;
+    cov:clauseNumber "document-trees" ;
+    cov:clauseNumber "interface-document" ;
+    rdfs:comment "Subkind of the tree-node kind. This owner axiom is false: xml1:Document has exactly one document element and exactly one document type and is well-formed XML. Not a subclass of xml1:Document."@en .
+
+dom:XMLDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:Document ;
+    rdfs:label "XML document node"@en ;
+    skos:definition "A document node created for XML. It is still a DOM document node, so it need not match the XML document production."@en ;
+    cov:clauseNumber "interface-document" ;
+    rdfs:comment "Subkind of dom:Document. The XML well-formedness axiom remains false, so this is not a subclass of xml1:Document."@en .
+
+dom:DocumentFragment a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:TreeNode ;
+    rdfs:label "document fragment"@en ;
+    skos:definition "A tree node that holds children without being a document."@en ;
+    cov:clauseNumber "interface-documentfragment" ;
+    rdfs:comment "Subkind of the tree-node kind."@en .
+
+dom:ShadowRoot a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:DocumentFragment ;
+    rdfs:label "shadow root"@en ;
+    skos:definition "A document fragment that is the root of a shadow tree and is attached to a host element."@en ;
+    cov:clauseNumber "shadow-trees" ;
+    cov:clauseNumber "interface-shadowroot" ;
+    rdfs:comment "Subkind of document fragment. The host is a role of an element, not a second root class."@en .
+
+dom:DocumentTypeNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:TreeNode ;
+    rdfs:label "document type node"@en ;
+    skos:definition "A tree node that records a document type name. It is not a powertype of documents."@en ;
+    cov:clauseNumber "interface-documenttype" ;
+    rdfs:comment "Subkind of the tree-node kind. Not xml1:DocumentType, which categorizes XML documents."@en .
+
+dom:Element a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:TreeNode ;
+    rdfs:label "element"@en ;
+    skos:definition "A tree node with a local name and an optional namespace. It can be created without tags and need not have an XML element type."@en ;
+    cov:clauseNumber "interface-element" ;
+    rdfs:comment "Subkind of the tree-node kind. This owner axiom is false: xml1:Element has exactly one xml1:ElementType. Not a subclass of xml1:Element or of an infoset element information item."@en .
+
+dom:CharacterData a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:TreeNode ;
+    rdfs:label "character data"@en ;
+    skos:definition "A tree node whose data is a character string. Text, comments, and processing instructions are its subkinds."@en ;
+    cov:clauseNumber "interface-characterdata" ;
+    rdfs:comment "Subkind of the tree-node kind. The string is not a separate quality class."@en .
+
+dom:Text a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:CharacterData ;
+    rdfs:label "text"@en ;
+    skos:definition "Character data that is a text node."@en ;
+    cov:clauseNumber "interface-text" ;
+    rdfs:comment "Subkind of character data."@en .
+
+dom:CDATASection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:Text ;
+    rdfs:label "CDATA section"@en ;
+    skos:definition "A text node that came from a CDATA section. It is still text."@en ;
+    cov:clauseNumber "interface-cdatasection" ;
+    rdfs:comment "Subkind of text. Not a new tree-node kind."@en .
+
+dom:Comment a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:CharacterData ;
+    owl:disjointWith dom:Text ;
+    rdfs:label "comment"@en ;
+    skos:definition "Character data that is a comment node."@en ;
+    cov:clauseNumber "interface-comment" ;
+    rdfs:comment "Subkind of character data, disjoint with text."@en .
+
+dom:ProcessingInstruction a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:CharacterData ;
+    owl:disjointWith dom:Text , dom:Comment ;
+    rdfs:label "processing instruction"@en ;
+    skos:definition "Character data that is a processing instruction, with a target."@en ;
+    cov:clauseNumber "interface-processinginstruction" ;
+    rdfs:comment "Subkind of character data. The interface extends character data in this review draft."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( dom:Document dom:DocumentFragment dom:DocumentTypeNode
+                dom:Element dom:CharacterData ) ] .
+
+dom:hasDocumentElement a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has document element"@en ;
+    skos:definition "Relates a document to its element child, when it has one. A document may have none."@en ;
+    rdfs:domain dom:Document ;
+    rdfs:range dom:Element ;
+    cov:clauseNumber "document-trees" .
+
+dom:ParentChild a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ;
+    rdfs:label "parent-child link"@en ;
+    skos:definition "A relator that connects one tree node as parent to one tree node as child. The link is not either node."@en ;
+    cov:clauseNumber "trees" ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. Tree order and the allowed child kinds are not this class."@en .
+
+dom:parentEnd a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:label "parent end"@en ;
+    skos:definition "The parent tree node mediated by a parent-child link."@en ;
+    rdfs:domain dom:ParentChild ;
+    rdfs:range dom:TreeNode ;
+    cov:clauseNumber "trees" .
+
+dom:childEnd a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:label "child end"@en ;
+    skos:definition "The child tree node mediated by a parent-child link."@en ;
+    rdfs:domain dom:ParentChild ;
+    rdfs:range dom:TreeNode ;
+    cov:clauseNumber "trees" .
+
+dom:ShadowHost a owl:Class , gufo:Role ;
+    rdfs:subClassOf dom:Element ;
+    rdfs:label "shadow host"@en ;
+    skos:definition "The role of an element that has a shadow root attached."@en ;
+    cov:clauseNumber "shadow-trees" ;
+    rdfs:comment "Role of the element subkind. The shadow root is not the host."@en .
+
+dom:Slot a owl:Class , gufo:Role ;
+    rdfs:subClassOf dom:Element ;
+    rdfs:label "slot"@en ;
+    skos:definition "The role of an element that is assigned slottables."@en ;
+    cov:clauseNumber "shadow-tree-slots" ;
+    rdfs:comment "Role of the element subkind."@en .
+
+dom:Slotable a owl:Class , gufo:Role ;
+    rdfs:subClassOf dom:TreeNode ;
+    rdfs:label "slotable"@en ;
+    skos:definition "The role of a tree node that can be assigned to a slot."@en ;
+    cov:clauseNumber "light-tree-slotables" ;
+    rdfs:comment "Role of the tree-node kind."@en .
+
+# ---------------------------------------------------------------------------
+# Events
+# ---------------------------------------------------------------------------
+
+dom:EventObject a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith dom:Node , dom:EventDispatch , dom:EventFiring ;
+    rdfs:label "event object"@en ;
+    skos:definition "An object that carries a type, a target, and the flags of one occurrence. It is not the dispatch."@en ;
+    cov:clauseNumber "introduction-to-dom-events" ;
+    cov:clauseNumber "interface-event" ;
+    rdfs:comment "Kind of functional complex. The occurrence is dom:EventDispatch. This class is not a gufo:Event."@en .
+
+dom:CustomEvent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:EventObject ;
+    rdfs:label "custom event"@en ;
+    skos:definition "An event object that also carries a detail value."@en ;
+    cov:clauseNumber "interface-customevent" ;
+    rdfs:comment "Subkind of the event-object kind."@en .
+
+dom:EventListener a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "event listener"@en ;
+    skos:definition "A callback object invoked with an event object. It is not the dispatch."@en ;
+    cov:clauseNumber "interface-eventtarget" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a callback is not a functional complex of nodes, not a collection, and not a quantity. The invocation order is not this class."@en .
+
+dom:EventDispatch a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "event dispatch"@en ;
+    skos:definition "An event in which an event object is taken through the dispatch path of a target."@en ;
+    cov:clauseNumber "dispatching-events" ;
+    rdfs:comment "Event, then gufo:EventType. The path order is not a class axiom. The event object is not this event."@en .
+
+dom:EventFiring a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith dom:EventDispatch ;
+    rdfs:label "event firing"@en ;
+    skos:definition "An event in which an event object is initialized and then dispatched. Firing is not the same event as dispatch."@en ;
+    cov:clauseNumber "firing-events" ;
+    rdfs:comment "Event, then gufo:EventType. The historical note that fire is not a synonym of dispatch is this disjointness."@en .
+
+dom:AbortController a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "abort controller"@en ;
+    skos:definition "An object that owns one abort signal and can abort it."@en ;
+    cov:clauseNumber "aborting-ongoing-activities" ;
+    cov:clauseNumber "interface-abortcontroller" ;
+    rdfs:comment "Kind of functional complex. The signal is a separate object. Aborting is dom:Abort."@en .
+
+dom:AbortSignal a owl:Class , gufo:Kind ;
+    rdfs:subClassOf dom:EventTarget , gufo:Object ;
+    owl:disjointWith dom:Node ;
+    rdfs:label "abort signal"@en ;
+    skos:definition "An event target whose aborted state other APIs can observe. It is not a node."@en ;
+    cov:clauseNumber "interface-AbortSignal" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: the signal is not a functional complex of nodes, not a collection, and not a quantity."@en .
+
+dom:Abort a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "abort"@en ;
+    skos:definition "An event in which an abort controller sets its signal to aborted."@en ;
+    cov:clauseNumber "interface-abortcontroller" ;
+    rdfs:comment "Event, then gufo:EventType. The controller is not this event."@en .
+
+# ---------------------------------------------------------------------------
+# Mutation, collections, ranges, traversal
+# ---------------------------------------------------------------------------
+
+dom:TreeMutation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "tree mutation"@en ;
+    skos:definition "An event in which a node tree gains, loses, or moves a child."@en ;
+    cov:clauseNumber "mutation-algorithms" ;
+    rdfs:comment "Event, then gufo:EventType. The ordered pre-insert and remove steps are not class axioms. Mutation events from DOM Level 3 are not this class; the review draft removes them."@en .
+
+dom:MutationObserver a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "mutation observer"@en ;
+    skos:definition "An object that receives records of tree mutations. It is not a mutation."@en ;
+    cov:clauseNumber "interface-mutationobserver" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: an observer is not a functional complex of nodes, not a collection, and not a quantity. The microtask queue stays with HTML and is not imported."@en .
+
+dom:MutationRecord a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "mutation record"@en ;
+    skos:definition "An object that describes one mutation already performed. It is not the mutation."@en ;
+    cov:clauseNumber "interface-mutationrecord" ;
+    rdfs:comment "Kind of functional complex. Queuing the record is not this class."@en .
+
+dom:DOMImplementation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "DOM implementation"@en ;
+    skos:definition "A factory object that can create a document. It is not a document."@en ;
+    cov:clauseNumber "interface-domimplementation" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: the factory is not a functional complex of nodes, not a collection, and not a quantity."@en .
+
+dom:NamedNodeMap a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Collection ;
+    rdfs:label "named node map"@en ;
+    skos:definition "A collection of the attributes of one element."@en ;
+    cov:clauseNumber "interface-namednodemap" ;
+    rdfs:comment "Kind of collection. Not a node list."@en .
+
+dom:NodeCollection a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Collection ;
+    owl:disjointWith dom:NamedNodeMap ;
+    rdfs:label "node collection"@en ;
+    skos:definition "A collection that represents a list of nodes. It is either live or static."@en ;
+    cov:clauseNumber "old-style-collections" ;
+    rdfs:comment "Kind of collection. Live and static are subkinds."@en .
+
+dom:NodeList a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:NodeCollection ;
+    rdfs:label "node list"@en ;
+    skos:definition "A node collection exposed as a NodeList."@en ;
+    cov:clauseNumber "interface-nodelist" ;
+    rdfs:comment "Subkind of node collection."@en .
+
+dom:HTMLCollection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:NodeCollection ;
+    owl:disjointWith dom:NodeList ;
+    rdfs:label "HTML collection"@en ;
+    skos:definition "A node collection exposed as an HTMLCollection."@en ;
+    cov:clauseNumber "interface-htmlcollection" ;
+    rdfs:comment "Subkind of node collection, disjoint with node list."@en .
+
+dom:LiveCollection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:NodeCollection ;
+    rdfs:label "live collection"@en ;
+    skos:definition "A node collection whose operations read the current tree rather than a snapshot."@en ;
+    cov:clauseNumber "old-style-collections" ;
+    rdfs:comment "Subkind. The per-call reading of the tree is not a further class."@en .
+
+dom:StaticCollection a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:NodeCollection ;
+    owl:disjointWith dom:LiveCollection ;
+    rdfs:label "static collection"@en ;
+    skos:definition "A node collection that keeps a snapshot."@en ;
+    cov:clauseNumber "old-style-collections" ;
+    rdfs:comment "Subkind, disjoint with a live collection."@en .
+
+dom:AbstractRange a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "abstract range"@en ;
+    skos:definition "An object that has a start boundary and an end boundary."@en ;
+    cov:clauseNumber "introduction-to-dom-ranges" ;
+    cov:clauseNumber "interface-abstractrange" ;
+    rdfs:comment "Kind of functional complex. A boundary point is an abstract individual, not this object."@en .
+
+dom:StaticRange a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:AbstractRange ;
+    rdfs:label "static range"@en ;
+    skos:definition "A range object that does not move when the tree is mutated."@en ;
+    cov:clauseNumber "interface-staticrange" ;
+    rdfs:comment "Subkind of abstract range."@en .
+
+dom:LiveRange a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf dom:AbstractRange ;
+    owl:disjointWith dom:StaticRange ;
+    rdfs:label "live range"@en ;
+    skos:definition "A range object that tracks positions in a live tree."@en ;
+    cov:clauseNumber "interface-range" ;
+    rdfs:comment "Subkind of abstract range, disjoint with a static range. The interface name is Range."@en .
+
+dom:BoundaryPoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "boundary point"@en ;
+    skos:definition "A position given by a tree node and an offset. It is not the node and not the range object."@en ;
+    cov:clauseNumber "boundary-points" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType."@en .
+
+dom:NodeIterator a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "node iterator"@en ;
+    skos:definition "An object that walks a subtree from a root under a filter. It is not the walk."@en ;
+    cov:clauseNumber "interface-nodeiterator" ;
+    rdfs:comment "Kind of functional complex. The filter callback and the active flag are not this class's steps."@en .
+
+dom:TreeWalker a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith dom:NodeIterator ;
+    rdfs:label "tree walker"@en ;
+    skos:definition "An object that walks a subtree and can move to the current node's relatives. It is not the walk."@en ;
+    cov:clauseNumber "interface-treewalker" ;
+    rdfs:comment "Kind of functional complex, disjoint with a node iterator."@en .
+
+dom:NodeFilter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "node filter"@en ;
+    skos:definition "A callback that accepts or rejects a node for an iterator or a walker."@en ;
+    cov:clauseNumber "interface-nodefilter" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a filter callback is not a functional complex of nodes, not a collection, and not a quantity."@en .
+
+dom:DOMTokenList a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "DOM token list"@en ;
+    skos:definition "An object that holds an ordered set of tokens. The legacy name is not a second class."@en ;
+    cov:clauseNumber "interface-domtokenlist" ;
+    rdfs:comment "Kind of functional complex. Tokens are not endurants, so this is not a collection of nodes."@en .
+
+# ---------------------------------------------------------------------------
+# Names and failures
+# ---------------------------------------------------------------------------
+
+dom:QualifiedNameValidation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "qualified-name validation"@en ;
+    skos:definition "An event in which a qualified name is checked and either accepted or rejected."@en ;
+    cov:clauseNumber "namespaces" ;
+    rdfs:comment "Event, then gufo:EventType. The ordered prefix checks are not class axioms. This is not an import of the Namespaces ontology."@en .
+
+dom:DomException a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    owl:disjointWith dom:Node ;
+    rdfs:label "DOM exception"@en ;
+    skos:definition "A situation in which a DOM operation fails of a subject. The failure is not a node."@en ;
+    cov:clauseNumber "namespaces" ;
+    rdfs:comment "Situation, then gufo:SituationType. An error in this ontology is a subclass of markup:Violation."@en .
+
+dom:InvalidCharacterError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf dom:DomException ;
+    rdfs:label "invalid character error"@en ;
+    skos:definition "The DOM exception for a qualified name that fails the name check."@en ;
+    cov:clauseNumber "namespaces" ;
+    rdfs:comment "Situation type under the DOM exception."@en .
+
+dom:NamespaceError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf dom:DomException ;
+    owl:disjointWith dom:InvalidCharacterError ;
+    rdfs:label "namespace error"@en ;
+    skos:definition "The DOM exception for a prefix and namespace pair that fails the namespace check."@en ;
+    cov:clauseNumber "namespaces" ;
+    rdfs:comment "Situation type under the DOM exception, disjoint with the invalid-character error."@en .
+
+dom:SyntaxError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf dom:DomException ;
+    owl:disjointWith dom:InvalidCharacterError , dom:NamespaceError ;
+    rdfs:label "syntax error"@en ;
+    skos:definition "The DOM exception for a selectors string that fails to parse. The parser stays with Selectors."@en ;
+    cov:clauseNumber "selectors" ;
+    rdfs:comment "Situation type. The selector language is not declared here."@en .

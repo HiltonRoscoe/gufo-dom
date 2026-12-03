@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/dom#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/dom#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Document Object Model spine examples"@en ;
+    rdfs:comment "Phase 1 A-box. No individuals until a class from the clause map is added."@en .

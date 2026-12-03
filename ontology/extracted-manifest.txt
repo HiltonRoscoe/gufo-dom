@@ -1,0 +1,101 @@
+FILE references/dom-review-draft-2020-06-15.html
+SECTIONS
+title		DOM
+subtitle	title	 Review Draft — Published  15 June 2020  
+abstract	title	 Abstract 
+contents	title	Table of Contents
+goals	title	 Goals 
+infrastructure	title	 1.   Infrastructure     
+trees	infrastructure	 1.1.   Trees 
+ordered-sets	infrastructure	 1.2.   Ordered sets 
+selectors	infrastructure	 1.3.   Selectors 
+namespaces	infrastructure	 1.4.   Namespaces 
+events	title	 2.   Events 
+introduction-to-dom-events	events	 2.1.   Introduction to "DOM Events" 
+interface-event	events	 2.2.   Interface   Event   
+interface-window-extensions	events	 2.3.   Legacy extensions to the   Window   interface 
+interface-customevent	events	 2.4.   Interface   CustomEvent   
+constructing-events	events	 2.5.   Constructing events 
+defining-event-interfaces	events	 2.6.   Defining event interfaces 
+interface-eventtarget	events	 2.7.   Interface   EventTarget   
+observing-event-listeners	events	 2.8.   Observing event listeners 
+dispatching-events	events	 2.9.   Dispatching events 
+firing-events	events	 2.10.   Firing events 
+action-versus-occurance	events	 2.11.   Action versus occurrence 
+aborting-ongoing-activities	title	 3.   Aborting ongoing activities 
+interface-abortcontroller	aborting-ongoing-activities	 3.1.   Interface   AbortController   
+interface-AbortSignal	aborting-ongoing-activities	 3.2.   Interface   AbortSignal   
+abortcontroller-api-integration	aborting-ongoing-activities	 3.3.   Using   AbortController   and   AbortSignal   objects in APIs 
+nodes	title	 4.   Nodes 
+introduction-to-the-dom	nodes	 4.1.   Introduction to "The DOM" 
+node-trees	nodes	 4.2.   Node tree 
+document-trees	node-trees	 4.2.1.   Document tree 
+shadow-trees	node-trees	 4.2.2.   Shadow tree 
+shadow-tree-slots	shadow-trees	 4.2.2.1.   Slots 
+light-tree-slotables	shadow-trees	 4.2.2.2.   Slottables 
+finding-slots-and-slotables	shadow-trees	 4.2.2.3.   Finding slots and slottables 
+assigning-slotables-and-slots	shadow-trees	 4.2.2.4.   Assigning slottables and slots 
+signaling-slot-change	shadow-trees	 4.2.2.5.   Signaling slot change 
+mutation-algorithms	node-trees	 4.2.3.   Mutation algorithms 
+interface-nonelementparentnode	node-trees	 4.2.4.   Mixin   NonElementParentNode   
+mixin-documentorshadowroot	node-trees	 4.2.5.   Mixin   DocumentOrShadowRoot   
+interface-parentnode	node-trees	 4.2.6.   Mixin   ParentNode   
+interface-nondocumenttypechildnode	node-trees	 4.2.7.   Mixin   NonDocumentTypeChildNode   
+interface-childnode	node-trees	 4.2.8.   Mixin   ChildNode   
+mixin-slotable	node-trees	 4.2.9.   Mixin   Slottable   
+old-style-collections	node-trees	 4.2.10.   Old-style collections:   NodeList   and   HTMLCollection   
+interface-nodelist	old-style-collections	 4.2.10.1.   Interface   NodeList   
+interface-htmlcollection	old-style-collections	 4.2.10.2.   Interface   HTMLCollection   
+mutation-observers	nodes	 4.3.   Mutation observers 
+interface-mutationobserver	mutation-observers	 4.3.1.   Interface   MutationObserver   
+queueing-a-mutation-record	mutation-observers	 4.3.2.   Queuing a mutation record 
+interface-mutationrecord	mutation-observers	 4.3.3.   Interface   MutationRecord   
+garbage-collection	mutation-observers	 4.3.4.   Garbage collection 
+interface-node	nodes	 4.4.   Interface   Node   
+interface-document	nodes	 4.5.   Interface   Document   
+interface-domimplementation	interface-document	 4.5.1.   Interface   DOMImplementation   
+interface-documenttype	nodes	 4.6.   Interface   DocumentType   
+interface-documentfragment	nodes	 4.7.   Interface   DocumentFragment   
+interface-shadowroot	nodes	 4.8.   Interface   ShadowRoot   
+interface-element	nodes	 4.9.   Interface   Element   
+interface-namednodemap	interface-element	 4.9.1.   Interface   NamedNodeMap   
+interface-attr	interface-element	 4.9.2.   Interface   Attr   
+interface-characterdata	nodes	 4.10.   Interface   CharacterData   
+interface-text	nodes	 4.11.   Interface   Text   
+interface-cdatasection	nodes	 4.12.   Interface   CDATASection   
+interface-processinginstruction	nodes	 4.13.   Interface   ProcessingInstruction   
+interface-comment	nodes	 4.14.   Interface   Comment   
+ranges	title	 5.   Ranges 
+introduction-to-dom-ranges	ranges	 5.1.   Introduction to "DOM Ranges" 
+boundary-points	ranges	 5.2.   Boundary points 
+interface-abstractrange	ranges	 5.3.   Interface   AbstractRange   
+interface-staticrange	ranges	 5.4.   Interface   StaticRange   
+interface-range	ranges	 5.5.   Interface   Range   
+traversal	title	 6.   Traversal 
+interface-nodeiterator	traversal	 6.1.   Interface   NodeIterator   
+interface-treewalker	traversal	 6.2.   Interface   TreeWalker   
+interface-nodefilter	traversal	 6.3.   Interface   NodeFilter   
+sets	title	 7.   Sets 
+interface-domtokenlist	sets	 7.1.   Interface   DOMTokenList   
+xpath	title	 8.   XPath 
+interface-xpathresult	xpath	 8.1.   Interface   XPathResult   
+interface-xpathexpression	xpath	 8.2.   Interface   XPathExpression   
+mixin-xpathevaluatorbase	xpath	 8.3.   Mixin   XPathEvaluatorBase   
+interface-xpathevaluator	xpath	 8.4.   Interface   XPathEvaluator   
+historical	title	 9.   Historical 
+dom-events-changes	historical	 9.1.   DOM Events 
+dom-core-changes	historical	 9.2.   DOM Core 
+dom-ranges-changes	historical	 9.3.   DOM Ranges 
+dom-traversal-changes	historical	 9.4.   DOM Traversal 
+acks	title	 Acknowledgments 
+ipr	title	 Intellectual property rights 
+index	title	 Index 
+index-defined-here	index	 Terms defined by this specification 
+index-defined-elsewhere	index	 Terms defined by reference 
+references	title	 References 
+normative	references	 Normative References 
+informative	references	 Informative References 
+idl-index	title	 IDL Index 
+w3c-rec	title	 W3C Recommendation Status   
+PRODUCTIONS
+PROVISIONS

@@ -1,0 +1,190 @@
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/dom#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-DOM competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. An element is a node and a functional complex. An attribute is a node and an intrinsic mode. Dispatch is an event and is disjoint with the event object. A document that is also an element is inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/dom#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/dom#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-element-node> a cq:Question ;
+    cq:id "element-is-a-node" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        ASK { dom:sampleElement a dom:Node }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-element-complex> a cq:Question ;
+    cq:id "element-is-a-functional-complex" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { dom:sampleElement a gufo:FunctionalComplex }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-attr-node> a cq:Question ;
+    cq:id "attribute-is-a-node" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        ASK { dom:sampleAttr a dom:Node }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-attr-mode> a cq:Question ;
+    cq:id "attribute-is-an-intrinsic-mode" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { dom:sampleAttr a gufo:IntrinsicMode }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-signal-target> a cq:Question ;
+    cq:id "signal-is-an-event-target" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        ASK { dom:sampleSignal a dom:EventTarget }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-dispatch-event> a cq:Question ;
+    cq:id "dispatch-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { dom:sampleDispatch a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-language> a cq:Question ;
+    cq:id "language-is-a-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { dom:domRules a markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-recommendation> a cq:Question ;
+    cq:id "review-draft-is-a-recommendation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { dom:june2020ReviewDraft a markup:Recommendation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-xml-document> a cq:Question ;
+    cq:id "xml-document-subclass" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { dom:XMLDocument rdfs:subClassOf dom:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-shadow> a cq:Question ;
+    cq:id "shadow-root-subclass" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { dom:ShadowRoot rdfs:subClassOf dom:DocumentFragment }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-custom> a cq:Question ;
+    cq:id "custom-event-subclass" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { dom:CustomEvent rdfs:subClassOf dom:EventObject }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-align> a cq:Question ;
+    cq:id "element-aligns-with-xml-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX dom: <https://hiltonroscoe.com/ns/gufo/dom#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { dom:Element markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-element-attr> a cq:Question ;
+    cq:id "element-disjoint-attribute" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left dom:Element ;
+    cq:right dom:Attr .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-dispatch-object> a cq:Question ;
+    cq:id "dispatch-disjoint-event-object" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left dom:EventObject ;
+    cq:right dom:EventDispatch .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-signal-node> a cq:Question ;
+    cq:id "signal-disjoint-node" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left dom:AbortSignal ;
+    cq:right dom:Node .
+
+<https://hiltonroscoe.com/ns/gufo/dom#cq-document-element> a cq:Question ;
+    cq:id "document-and-element-inconsistent" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+        dom:documentAsElement a dom:Document , dom:Element .
+        """ .
