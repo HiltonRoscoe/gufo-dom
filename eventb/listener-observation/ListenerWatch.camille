@@ -1,0 +1,21 @@
+context ListenerWatch /* Non-passive listeners are a collection. The collection is machine state, not a second listener class. */
+
+sets
+  Listener
+  Collection
+  Phase
+
+constants
+  empty
+  initialNonPassive
+  member
+  watching
+  observed
+
+axioms
+  @empty empty∈Collection
+  @initial initialNonPassive∈Collection
+  @member member∈Collection×Listener→BOOL
+  @phases partition(Phase,{watching},{observed})
+
+end

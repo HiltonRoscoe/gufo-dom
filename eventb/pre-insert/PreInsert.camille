@@ -1,0 +1,102 @@
+context PreInsert /* Parent and node kinds are machine state. They are not a union of the disjoint tree-node subkinds. */
+
+sets
+  Node
+  Parent
+  Child
+  NodeKind
+  ParentKind
+  Pair
+  Count
+  Mark
+  Phase
+
+constants
+  fragmentNode
+  doctypeNode
+  elementNode
+  textNode
+  piNode
+  commentNode
+  documentParent
+  elementParent
+  fragmentParent
+  fragment_document
+  fragment_element
+  fragment_fragment
+  doctype_document
+  doctype_element
+  doctype_fragment
+  element_document
+  element_element
+  element_fragment
+  text_document
+  text_element
+  text_fragment
+  pi_document
+  pi_element
+  pi_fragment
+  comment_document
+  comment_element
+  comment_fragment
+  zero
+  some
+  mark
+  none
+  pending
+  inserted
+  kindOfNode
+  kindOfParent
+  pairOf
+  elementChildren
+  doctypeChildren
+  countOk
+  doctypeOk
+  ancestor
+  placed
+
+axioms
+  @node_kinds partition(NodeKind,{fragmentNode},{doctypeNode},{elementNode},{textNode},{piNode},{commentNode})
+  @parent_kinds partition(ParentKind,{documentParent},{elementParent},{fragmentParent})
+  @pairs partition(Pair,{fragment_document},{fragment_element},{fragment_fragment},{doctype_document},{doctype_element},{doctype_fragment},{element_document},{element_element},{element_fragment},{text_document},{text_element},{text_fragment},{pi_document},{pi_element},{pi_fragment},{comment_document},{comment_element},{comment_fragment})
+  @counts partition(Count,{zero},{some})
+  @phases partition(Phase,{pending},{inserted})
+  @mark mark∈Mark
+  @none none∈Child
+  @kind_node kindOfNode∈Node×Mark→NodeKind
+  @kind_parent kindOfParent∈Parent×Mark→ParentKind
+  @pair pairOf∈NodeKind×ParentKind→Pair
+  @element_children elementChildren∈Parent×Mark→Count
+  @doctype_children doctypeChildren∈Parent×Mark→Count
+  @count_ok countOk∈Pair×Count→BOOL
+  @doctype_ok doctypeOk∈Pair×Count→BOOL
+  @ancestor ancestor∈Node×Parent→BOOL
+  @placed placed∈Child×Parent→BOOL
+  @pair_fragment_document pairOf(fragmentNode↦documentParent)=fragment_document
+  @pair_fragment_element pairOf(fragmentNode↦elementParent)=fragment_element
+  @pair_fragment_fragment pairOf(fragmentNode↦fragmentParent)=fragment_fragment
+  @pair_doctype_document pairOf(doctypeNode↦documentParent)=doctype_document
+  @pair_doctype_element pairOf(doctypeNode↦elementParent)=doctype_element
+  @pair_doctype_fragment pairOf(doctypeNode↦fragmentParent)=doctype_fragment
+  @pair_element_document pairOf(elementNode↦documentParent)=element_document
+  @pair_element_element pairOf(elementNode↦elementParent)=element_element
+  @pair_element_fragment pairOf(elementNode↦fragmentParent)=element_fragment
+  @pair_text_document pairOf(textNode↦documentParent)=text_document
+  @pair_text_element pairOf(textNode↦elementParent)=text_element
+  @pair_text_fragment pairOf(textNode↦fragmentParent)=text_fragment
+  @pair_pi_document pairOf(piNode↦documentParent)=pi_document
+  @pair_pi_element pairOf(piNode↦elementParent)=pi_element
+  @pair_pi_fragment pairOf(piNode↦fragmentParent)=pi_fragment
+  @pair_comment_document pairOf(commentNode↦documentParent)=comment_document
+  @pair_comment_element pairOf(commentNode↦elementParent)=comment_element
+  @pair_comment_fragment pairOf(commentNode↦fragmentParent)=comment_fragment
+  @text_document_zero countOk(text_document↦zero)=FALSE
+  @text_document_some countOk(text_document↦some)=FALSE
+  @doctype_element_zero countOk(doctype_element↦zero)=FALSE
+  @doctype_element_some countOk(doctype_element↦some)=FALSE
+  @doctype_fragment_zero countOk(doctype_fragment↦zero)=FALSE
+  @doctype_fragment_some countOk(doctype_fragment↦some)=FALSE
+  @element_document_some countOk(element_document↦some)=FALSE
+  @doctype_document_some doctypeOk(doctype_document↦some)=FALSE
+
+end

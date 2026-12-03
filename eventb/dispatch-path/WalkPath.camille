@@ -1,0 +1,88 @@
+machine WalkPath /* Capturing walk, then bubbling walk, then the path is emptied. The return value is not this machine. */
+
+sees DispatchPath
+
+variables
+  path
+  pendingCapture
+  pendingBubble
+  phase
+
+invariants
+  @typing_path path∈Collection
+  @typing_capture pendingCapture∈Collection
+  @typing_bubble pendingBubble∈Collection
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_path path ≔ initialPath
+  @init_capture pendingCapture ≔ initialPath
+  @init_bubble pendingBubble ≔ initialPath
+  @init_phase phase ≔ capturing
+  end
+
+  event invokeCapturing
+  any struct
+  where
+  @grd_phase phase=capturing
+  @grd_struct struct∈Struct
+  @grd_member member(pendingCapture↦struct)=TRUE
+  then
+  @act_pending pendingCapture ≔ drop(pendingCapture↦struct)
+  end
+
+  event finishCapturing
+  where
+  @grd_phase phase=capturing
+  @grd_empty pendingCapture=empty
+  then
+  @act_phase phase ≔ bubbling
+  end
+
+  event invokeAtTarget
+  any struct
+  where
+  @grd_phase phase=bubbling
+  @grd_struct struct∈Struct
+  @grd_member member(pendingBubble↦struct)=TRUE
+  @grd_target atTarget(struct↦mark)=TRUE
+  then
+  @act_pending pendingBubble ≔ drop(pendingBubble↦struct)
+  end
+
+  event invokeBubbling
+  any struct
+  where
+  @grd_phase phase=bubbling
+  @grd_struct struct∈Struct
+  @grd_member member(pendingBubble↦struct)=TRUE
+  @grd_off atTarget(struct↦mark)=FALSE
+  @grd_bubbles bubbles=TRUE
+  then
+  @act_pending pendingBubble ≔ drop(pendingBubble↦struct)
+  end
+
+  event skipBubbling
+  any struct
+  where
+  @grd_phase phase=bubbling
+  @grd_struct struct∈Struct
+  @grd_member member(pendingBubble↦struct)=TRUE
+  @grd_off atTarget(struct↦mark)=FALSE
+  @grd_bubbles bubbles=FALSE
+  then
+  @act_pending pendingBubble ≔ drop(pendingBubble↦struct)
+  end
+
+  event clearPath
+  where
+  @grd_phase phase=bubbling
+  @grd_empty pendingBubble=empty
+  then
+  @act_path path ≔ empty
+  @act_phase phase ≔ cleared
+  end
+
+end

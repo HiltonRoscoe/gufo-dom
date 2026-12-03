@@ -1,0 +1,48 @@
+machine RunAbortAlgorithms_flag /* Superposition. algorithmsEmptied is true exactly when the phase is emptied. */
+
+refines RunAbortAlgorithms
+
+sees AbortAlgorithms
+
+variables
+  pending
+  phase
+  algorithmsEmptied
+
+invariants
+  @typing_pending pending∈Collection
+  @typing_phase phase∈Phase
+  @typing_flag algorithmsEmptied∈BOOL
+  @glue phase=emptied⇔algorithmsEmptied=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_pending pending ≔ initialAlgorithms
+  @init_phase phase ≔ running
+  @init_flag algorithmsEmptied ≔ FALSE
+  end
+
+  event run
+  refines run
+  any algorithm
+  where
+  @grd_phase phase=running
+  @grd_algorithm algorithm∈Algorithm
+  @grd_member member(pending↦algorithm)=TRUE
+  then
+  @act_pending pending ≔ drop(pending↦algorithm)
+  end
+
+  event emptyAlgorithms
+  refines emptyAlgorithms
+  where
+  @grd_phase phase=running
+  @grd_empty pending=empty
+  then
+  @act_pending pending ≔ empty
+  @act_phase phase ≔ emptied
+  @act_flag algorithmsEmptied ≔ TRUE
+  end
+
+end

@@ -1,0 +1,15 @@
+context FiringReturn /* Fire returns the dispatch result. The result is machine state, not a second event class. */
+
+sets
+  Event
+  Target
+  Phase
+
+constants
+  pending
+  returned
+
+axioms
+  @phases partition(Phase,{pending},{returned})
+
+end
