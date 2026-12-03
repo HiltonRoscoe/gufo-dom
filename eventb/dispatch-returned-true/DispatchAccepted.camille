@@ -1,0 +1,15 @@
+context DispatchAccepted /* Carriers of a dispatch that returns true. Phase names are machine state, not the dispatch flag, which the algorithm sets and then unsets. */
+
+sets
+  Event /* An event object. Not the dispatch. */
+  Target /* The target the event is dispatched to. */
+  Phase
+
+constants
+  pending
+  returnedTrue
+
+axioms
+  @phases partition(Phase,{pending},{returnedTrue}) /* pending before the return, returnedTrue when the canceled flag is false. */
+
+end

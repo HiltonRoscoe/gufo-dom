@@ -1,0 +1,14 @@
+context AbortSignaling /* Carriers of signal abort. Phase names are machine state, not a second abort-signal class and not an abort algorithm. */
+
+sets
+  Signal /* An abort signal. Not the abort event. */
+  Phase
+
+constants
+  pending
+  aborted
+
+axioms
+  @phases partition(Phase,{pending},{aborted}) /* pending before the flag is set, aborted after it. */
+
+end

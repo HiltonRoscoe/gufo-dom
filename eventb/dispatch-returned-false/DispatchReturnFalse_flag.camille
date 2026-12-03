@@ -1,0 +1,37 @@
+machine DispatchReturnFalse_flag /* Superposition. returnedFlag is true exactly when the dispatch has returned false. */
+
+refines DispatchReturnFalse
+
+sees DispatchCanceled
+
+variables
+  phase
+  returnedFlag
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag returnedFlag∈BOOL
+  @glue phase=returnedFalse⇔returnedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag returnedFlag ≔ FALSE
+  end
+
+  event dispatch
+  refines dispatch
+  any eventObject target canceled
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  @grd_target target∈Target
+  @grd_canceled canceled∈BOOL
+  @grd_is_canceled canceled=TRUE
+  then
+  @act_phase phase ≔ returnedFalse
+  @act_flag returnedFlag ≔ TRUE
+  end
+
+end

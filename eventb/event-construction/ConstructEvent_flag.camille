@@ -1,0 +1,34 @@
+machine ConstructEvent_flag /* Superposition. constructedFlag is true exactly when the constructor has returned the event object. */
+
+refines ConstructEvent
+
+sees EventConstruction
+
+variables
+  phase
+  constructedFlag
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag constructedFlag∈BOOL
+  @glue phase=constructed⇔constructedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag constructedFlag ≔ FALSE
+  end
+
+  event construct
+  refines construct
+  any eventObject
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  then
+  @act_phase phase ≔ constructed
+  @act_flag constructedFlag ≔ TRUE
+  end
+
+end

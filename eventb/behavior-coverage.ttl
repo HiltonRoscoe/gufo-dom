@@ -1,0 +1,348 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dom: <https://hiltonroscoe.com/ns/gufo/dom#> .
+
+# Sentences of the 15 June 2020 DOM review draft considered for Rodin.
+# Not part of the reasoned ontology. ontology/model.ttl does not import this
+# document or the vocabulary. The closure document for these carriers is
+# https://hiltonroscoe.com/ns/gufo/dom#model, which imports the spine, gUFO,
+# and markup. Alignment is not an import.
+
+<https://hiltonroscoe.com/ns/gufo/dom#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "DOM Event-B coverage"@en ;
+    rdfs:comment "Behavioral sentences of the review draft. Developments are the directories under eventb/."@en .
+
+# --- signal abort (interface-AbortSignal) ---------------------------------
+
+dom:EventB-abort-signal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:clauseNumber "interface-abortcontroller" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:AbortSignal ;
+    ebcov:rodinComponent "AbortSignaling.buc" ;
+    ebcov:rodinElement "Signal" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#AbortSignal; class: Classification; claim: carrier set. The set is the abort signal. It is not the abort event."@en ;
+    rdfs:label "abort signal carrier"@en .
+
+dom:EventB-abort-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AbortSignaling.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending aborted. Axiom phases partitions Phase into pending and aborted. The constants are machine state, not a second signal class."@en ;
+    rdfs:label "abort phase"@en .
+
+dom:EventB-abort a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:clauseNumber "interface-abortcontroller" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:AbortSignal ;
+    ebcov:rodinComponent "SignalAbort.bum" ;
+    ebcov:rodinElement "abort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signal∈Signal" ;
+    ebcov:action "phase ≔ aborted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#Abort; carrier: https://hiltonroscoe.com/ns/gufo/dom#AbortSignal; class: Transition; claim: flag unset, after aborted. Signal abort returns immediately when the aborted flag is already set, and otherwise sets that flag. The phase is that flag. It is not the algorithm list and not the following fire."@en ;
+    rdfs:label "signal abort"@en .
+
+dom:EventB-abort-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:status "refinement" ;
+    ebcov:subject dom:AbortSignal ;
+    ebcov:rodinComponent "SignalAbort_flag.bum" ;
+    ebcov:rodinElement "abort" ;
+    ebcov:refines "abort" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "signal∈Signal" ;
+    ebcov:action "phase ≔ aborted" ;
+    ebcov:action "abortedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#Abort; carrier: https://hiltonroscoe.com/ns/gufo/dom#AbortSignal; class: Transition; claim: flag unset, after aborted. The concrete event sets the flag as the phase becomes aborted."@en ;
+    rdfs:label "signal abort refinement"@en .
+
+dom:EventB-abort-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SignalAbort_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals aborted exactly when the flag is true. The flag is machine state, not a second signal class."@en ;
+    rdfs:label "abort gluing invariant"@en .
+
+dom:EventB-abort-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SignalAbort_flag.bum" ;
+    ebcov:rodinElement "abortedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed signal abort. The variable is not a gUFO class."@en ;
+    rdfs:label "abort flag"@en .
+
+dom:EventB-abort-algorithms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: algorithms pending, after each has been run and the list is empty. EventBText rejects the guard: not Event-B text at '∀' in ∀a·a∈Algorithm⇒ran(a). The sentence is recorded. It is not a guard on dom:EventB-abort."@en ;
+    rdfs:label "abort algorithms"@en .
+
+# --- dispatch return (dispatching-events) ---------------------------------
+
+dom:EventB-dispatch-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "DispatchAccepted.buc" ;
+    ebcov:rodinElement "Event" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Classification; claim: carrier set. The set is the event object whose dispatch returns. It is not the dispatch."@en ;
+    rdfs:label "dispatch event carrier"@en .
+
+dom:EventB-dispatch-target a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:EventTarget ;
+    ebcov:rodinComponent "DispatchAccepted.buc" ;
+    ebcov:rodinElement "Target" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventTarget; class: Classification; claim: carrier set. Dispatch is to a target. The target stays distinct from the event object."@en ;
+    rdfs:label "dispatch target carrier"@en .
+
+dom:EventB-dispatch-true-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DispatchAccepted.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending returnedTrue. The constants are machine state. returnedTrue is the true return, not the dispatch flag."@en ;
+    rdfs:label "dispatch true phase"@en .
+
+dom:EventB-dispatch-true a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "DispatchReturnTrue.bum" ;
+    ebcov:rodinElement "dispatch" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "canceled∈BOOL" ;
+    ebcov:guard "canceled=FALSE" ;
+    ebcov:action "phase ≔ returnedTrue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#EventDispatch; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: canceled flag false, after true. A completed dispatch returns true when the canceled flag is unset. This after-state is not the false return."@en ;
+    rdfs:label "dispatch returns true"@en .
+
+dom:EventB-dispatch-true-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "DispatchReturnTrue_flag.bum" ;
+    ebcov:rodinElement "dispatch" ;
+    ebcov:refines "dispatch" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "canceled∈BOOL" ;
+    ebcov:guard "canceled=FALSE" ;
+    ebcov:action "phase ≔ returnedTrue" ;
+    ebcov:action "returnedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#EventDispatch; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: canceled flag false, after true. The concrete event sets the flag as the phase becomes returnedTrue."@en ;
+    rdfs:label "dispatch true refinement"@en .
+
+dom:EventB-dispatch-true-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DispatchReturnTrue_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals returnedTrue exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "dispatch true gluing invariant"@en .
+
+dom:EventB-dispatch-true-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DispatchReturnTrue_flag.bum" ;
+    ebcov:rodinElement "returnedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a true return. The variable is not a gUFO class."@en ;
+    rdfs:label "dispatch true flag"@en .
+
+dom:EventB-dispatch-false-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "DispatchCanceled.buc" ;
+    ebcov:rodinElement "Event" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Classification; claim: carrier set. The set is the event object, in the development whose after-state is the false return."@en ;
+    rdfs:label "canceled dispatch event carrier"@en .
+
+dom:EventB-dispatch-false-target a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:EventTarget ;
+    ebcov:rodinComponent "DispatchCanceled.buc" ;
+    ebcov:rodinElement "Target" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventTarget; class: Classification; claim: carrier set. The target of a dispatch that returns false."@en ;
+    rdfs:label "canceled dispatch target carrier"@en .
+
+dom:EventB-dispatch-false-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DispatchCanceled.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending returnedFalse. returnedFalse is not an after-value of dom:EventB-dispatch-true, so this development is not a refinement of that machine."@en ;
+    rdfs:label "dispatch false phase"@en .
+
+dom:EventB-dispatch-false a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "DispatchReturnFalse.bum" ;
+    ebcov:rodinElement "dispatch" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "canceled∈BOOL" ;
+    ebcov:guard "canceled=TRUE" ;
+    ebcov:action "phase ≔ returnedFalse" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#EventDispatch; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: canceled flag true, after false. A completed dispatch returns false when the canceled flag is set. This after-state is not returnedTrue."@en ;
+    rdfs:label "dispatch returns false"@en .
+
+dom:EventB-dispatch-false-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "DispatchReturnFalse_flag.bum" ;
+    ebcov:rodinElement "dispatch" ;
+    ebcov:refines "dispatch" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "target∈Target" ;
+    ebcov:guard "canceled∈BOOL" ;
+    ebcov:guard "canceled=TRUE" ;
+    ebcov:action "phase ≔ returnedFalse" ;
+    ebcov:action "returnedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#EventDispatch; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: canceled flag true, after false. The concrete event sets the flag as the phase becomes returnedFalse."@en ;
+    rdfs:label "dispatch false refinement"@en .
+
+dom:EventB-dispatch-false-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DispatchReturnFalse_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals returnedFalse exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "dispatch false gluing invariant"@en .
+
+dom:EventB-dispatch-false-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DispatchReturnFalse_flag.bum" ;
+    ebcov:rodinElement "returnedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a false return. The variable is not a gUFO class."@en ;
+    rdfs:label "dispatch false flag"@en .
+
+dom:EventB-dispatch-path a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dispatching-events" ;
+    ebcov:status "recorded" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#EventDispatch; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: path empty, after every struct on the path has been invoked. EventBText rejects the guard: not Event-B text at '∀' in ∀s·s∈Path⇒visited(s). The sentence is recorded. It is not replaced by the return phase in dom:EventB-dispatch-true or dom:EventB-dispatch-false."@en ;
+    rdfs:label "dispatch path"@en .
+
+# --- firing (firing-events) ------------------------------------------------
+
+dom:EventB-firing-return a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "firing-events" ;
+    ebcov:clauseNumber "interface-AbortSignal" ;
+    ebcov:status "recorded" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#EventFiring; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Undetermined; claim: unresolved. Fire creates an event, initializes it, dispatches it, and returns that dispatch result. The result is true or false, and this passage does not choose. Signal abort ends by firing an event named abort; that call is this sentence."@en ;
+    rdfs:label "firing return"@en .
+
+# --- construction (constructing-events) -----------------------------------
+
+dom:EventB-construct-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "EventConstruction.buc" ;
+    ebcov:rodinElement "Event" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Classification; claim: carrier set. The constructor returns this event object."@en ;
+    rdfs:label "construction event carrier"@en .
+
+dom:EventB-construct-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EventConstruction.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending constructed. The constants are machine state, not a Realm."@en ;
+    rdfs:label "construction phase"@en .
+
+dom:EventB-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "ConstructEvent.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:action "phase ≔ constructed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: constructor invoked, after an event object is returned. The constructor's result is the event object. No event class in the closure types this occurrence."@en ;
+    rdfs:label "construct event"@en .
+
+dom:EventB-construct-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "ConstructEvent_flag.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:action "phase ≔ constructed" ;
+    ebcov:action "constructedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: constructor invoked, after an event object is returned. The concrete event sets the flag as the phase becomes constructed."@en ;
+    rdfs:label "construction refinement"@en .
+
+dom:EventB-construct-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConstructEvent_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals constructed exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "construction gluing invariant"@en .
+
+dom:EventB-construct-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConstructEvent_flag.bum" ;
+    ebcov:rodinElement "constructedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a returned event object. The variable is not a gUFO class."@en ;
+    rdfs:label "construction flag"@en .
+
+dom:EventB-construct-dictionary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The inner creation steps convert a dictionary in a Realm. The closure document https://hiltonroscoe.com/ns/gufo/dom#model imports the spine, gUFO, and markup. It does not import a Web IDL ontology, and this repository does not mint one. The returned event object stays dom:EventB-construct."@en ;
+    rdfs:label "construction dictionary"@en .
+
+# --- mutation, names, slots ------------------------------------------------
+
+dom:EventB-mutation-validity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "mutation-algorithms" ;
+    ebcov:status "recorded" ;
+    ebcov:subject dom:TreeNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#TreeMutation; carrier: https://hiltonroscoe.com/ns/gufo/dom#TreeNode; class: Transition; claim: parent and node kinds allowed, after the node is inserted. Pre-insert validity throws unless the parent is a document, a document fragment, or an element, and the node is one of the child kinds. EventBText rejects the guard: not Event-B text at '∨' in parent∈Document∨parent∈Element. The sentence is recorded. A single parent set would merge classes the closure keeps disjoint, so it is not used in place of the guard."@en ;
+    rdfs:label "pre-insert validity"@en .
+
+dom:EventB-qualified-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "namespaces" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#QualifiedNameValidation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Validating a qualified name compares it with the Name and QName productions. Those productions are the XML edition. This closure does not import https://hiltonroscoe.com/ns/gufo/xml#."@en ;
+    rdfs:label "qualified name check"@en .
+
+dom:EventB-slot-assignment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "recorded" ;
+    ebcov:subject dom:Slotable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: slottables unassigned, after each is assigned to a slot. EventBText rejects the guard: not Event-B text at '∀' in ∀n·n∈Slotable⇒assigned(n). The sentence is recorded. The slot and slotable roles stay in the OWL module."@en ;
+    rdfs:label "slot assignment"@en .
+
+dom:EventB-listener-observation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "observing-event-listeners" ;
+    ebcov:status "recorded" ;
+    ebcov:subject dom:EventListener ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventListener; class: Undetermined; claim: unresolved. The section says a listener should not be observable and also that some APIs observe one. It does not choose a single after-state."@en ;
+    rdfs:label "listener observation"@en .

@@ -1,0 +1,26 @@
+machine ConstructEvent /* A constructor returns an event object. Dictionary conversion is not this assignment. */
+
+sees EventConstruction
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event construct
+  any eventObject
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  then
+  @act_phase phase ≔ constructed
+  end
+
+end
