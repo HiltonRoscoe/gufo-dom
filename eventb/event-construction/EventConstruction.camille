@@ -1,0 +1,14 @@
+context EventConstruction /* Carriers of event construction. Phase names are machine state, not a Realm and not a Web IDL dictionary. */
+
+sets
+  Event /* The event object the constructor returns. */
+  Phase
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

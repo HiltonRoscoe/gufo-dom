@@ -1,0 +1,15 @@
+context DispatchCanceled /* Carriers of a dispatch that returns false. The canceled flag selects this return. It is not a second event class. */
+
+sets
+  Event
+  Target
+  Phase
+
+constants
+  pending
+  returnedFalse
+
+axioms
+  @phases partition(Phase,{pending},{returnedFalse})
+
+end

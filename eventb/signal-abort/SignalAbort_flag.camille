@@ -1,0 +1,34 @@
+machine SignalAbort_flag /* Superposition. phase is retained. abortedFlag is the machine view of the aborted flag. The gluing invariant is phase = aborted exactly when abortedFlag is TRUE. */
+
+refines SignalAbort
+
+sees AbortSignaling
+
+variables
+  phase /* Retained from SignalAbort. */
+  abortedFlag /* The aborted flag has been set. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag abortedFlag∈BOOL
+  @glue phase=aborted⇔abortedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag abortedFlag ≔ FALSE
+  end
+
+  event abort /* Same guards as the abstract event. Sets the flag as the phase becomes aborted. */
+  refines abort
+  any signal
+  where
+  @grd_phase phase=pending
+  @grd_signal signal∈Signal
+  then
+  @act_phase phase ≔ aborted
+  @act_flag abortedFlag ≔ TRUE
+  end
+
+end

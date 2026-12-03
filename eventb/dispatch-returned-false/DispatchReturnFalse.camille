@@ -1,0 +1,29 @@
+machine DispatchReturnFalse /* A completed dispatch returns false when the canceled flag is set. */
+
+sees DispatchCanceled
+
+variables
+  phase
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event dispatch
+  any eventObject target canceled
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  @grd_target target∈Target
+  @grd_canceled canceled∈BOOL
+  @grd_is_canceled canceled=TRUE
+  then
+  @act_phase phase ≔ returnedFalse
+  end
+
+end

@@ -1,0 +1,37 @@
+machine DispatchReturnTrue_flag /* Superposition. returnedFlag is true exactly when the dispatch has returned true. */
+
+refines DispatchReturnTrue
+
+sees DispatchAccepted
+
+variables
+  phase
+  returnedFlag /* The true return has been produced. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag returnedFlag∈BOOL
+  @glue phase=returnedTrue⇔returnedFlag=TRUE
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag returnedFlag ≔ FALSE
+  end
+
+  event dispatch
+  refines dispatch
+  any eventObject target canceled
+  where
+  @grd_phase phase=pending
+  @grd_event eventObject∈Event
+  @grd_target target∈Target
+  @grd_canceled canceled∈BOOL
+  @grd_not_canceled canceled=FALSE
+  then
+  @act_phase phase ≔ returnedTrue
+  @act_flag returnedFlag ≔ TRUE
+  end
+
+end

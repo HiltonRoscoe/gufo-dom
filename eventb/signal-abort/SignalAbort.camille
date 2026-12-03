@@ -1,0 +1,26 @@
+machine SignalAbort /* Signal abort sets the aborted flag only when it is unset. Algorithms and the following fire are not this assignment. */
+
+sees AbortSignaling
+
+variables
+  phase /* pending, then aborted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event abort
+  any signal
+  where
+  @grd_phase phase=pending
+  @grd_signal signal∈Signal
+  then
+  @act_phase phase ≔ aborted
+  end
+
+end
