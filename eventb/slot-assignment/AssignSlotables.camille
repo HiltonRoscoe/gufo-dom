@@ -1,0 +1,128 @@
+machine AssignSlotables /* Find the slottables for one slot, then record each one in the slot map. */
+
+sees AssignSlots
+
+variables
+  children
+  found
+  pending
+  slotMap
+  assignedNodes
+  signaled
+  phase
+
+invariants
+  @typing_children children∈Collection
+  @typing_found found∈Collection
+  @typing_pending pending∈Collection
+  @typing_map slotMap∈Map
+  @typing_assigned assignedNodes∈Collection
+  @typing_signaled signaled∈BOOL
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_children children ≔ initialChildren
+  @init_found found ≔ empty
+  @init_pending pending ≔ empty
+  @init_map slotMap ≔ emptyMap
+  @init_assigned assignedNodes ≔ initialAssigned
+  @init_signaled signaled ≔ FALSE
+  @init_phase phase ≔ finding
+  end
+
+  event takeChild
+  any slottable
+  where
+  @grd_phase phase=finding
+  @grd_node slottable∈Node
+  @grd_role isSlotable(slottable↦mark)=TRUE
+  @grd_member member(children↦slottable)=TRUE
+  @grd_located located(slottable↦mark)=TRUE
+  @grd_match matches(foundSlot(slottable↦mark)↦slot)=TRUE
+  then
+  @act_children children ≔ drop(children↦slottable)
+  @act_found found ≔ add(found↦slottable)
+  end
+
+  event skipMissing
+  any slottable
+  where
+  @grd_phase phase=finding
+  @grd_node slottable∈Node
+  @grd_role isSlotable(slottable↦mark)=TRUE
+  @grd_member member(children↦slottable)=TRUE
+  @grd_located located(slottable↦mark)=FALSE
+  then
+  @act_children children ≔ drop(children↦slottable)
+  end
+
+  event skipOther
+  any slottable
+  where
+  @grd_phase phase=finding
+  @grd_node slottable∈Node
+  @grd_role isSlotable(slottable↦mark)=TRUE
+  @grd_member member(children↦slottable)=TRUE
+  @grd_located located(slottable↦mark)=TRUE
+  @grd_match matches(foundSlot(slottable↦mark)↦slot)=FALSE
+  then
+  @act_children children ≔ drop(children↦slottable)
+  end
+
+  event skipNotSlotable
+  any slottable
+  where
+  @grd_phase phase=finding
+  @grd_node slottable∈Node
+  @grd_role isSlotable(slottable↦mark)=FALSE
+  @grd_member member(children↦slottable)=TRUE
+  then
+  @act_children children ≔ drop(children↦slottable)
+  end
+
+  event commitChanged
+  where
+  @grd_phase phase=finding
+  @grd_empty children=empty
+  @grd_same same(found↦initialAssigned)=FALSE
+  then
+  @act_assigned assignedNodes ≔ found
+  @act_pending pending ≔ found
+  @act_signaled signaled ≔ TRUE
+  @act_phase phase ≔ assigning
+  end
+
+  event commitSame
+  where
+  @grd_phase phase=finding
+  @grd_empty children=empty
+  @grd_same same(found↦initialAssigned)=TRUE
+  then
+  @act_assigned assignedNodes ≔ found
+  @act_pending pending ≔ found
+  @act_phase phase ≔ assigning
+  end
+
+  event assignOne
+  any slottable
+  where
+  @grd_phase phase=assigning
+  @grd_node slottable∈Node
+  @grd_role isSlotable(slottable↦mark)=TRUE
+  @grd_member member(pending↦slottable)=TRUE
+  then
+  @act_pending pending ≔ drop(pending↦slottable)
+  @act_map slotMap ≔ place(slotMap↦pairOf(slottable↦slot))
+  end
+
+  event finish
+  where
+  @grd_phase phase=assigning
+  @grd_empty pending=empty
+  then
+  @act_phase phase ≔ assigned
+  end
+
+end

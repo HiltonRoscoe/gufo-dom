@@ -1,0 +1,54 @@
+context AssignSlots /* The slot map is machine state. Slot and slotable stay roles of one tree node, so the carrier sets are not split. */
+
+sets
+  Node
+  Collection
+  Map
+  Binding
+  Phase
+  Mark
+
+constants
+  empty
+  emptyMap
+  initialChildren
+  initialAssigned
+  slot
+  mark
+  member
+  drop
+  add
+  place
+  pairOf
+  located
+  foundSlot
+  matches
+  same
+  isSlot
+  isSlotable
+  finding
+  assigning
+  assigned
+
+axioms
+  @empty empty∈Collection
+  @empty_map emptyMap∈Map
+  @children initialChildren∈Collection
+  @previous initialAssigned∈Collection
+  @slot slot∈Node
+  @mark mark∈Mark
+  @member member∈Collection×Node→BOOL
+  @drop drop∈Collection×Node→Collection
+  @add add∈Collection×Node→Collection
+  @pair pairOf∈Node×Node→Binding
+  @place place∈Map×Binding→Map
+  @located located∈Node×Mark→BOOL
+  @found_slot foundSlot∈Node×Mark→Node
+  @matches matches∈Node×Node→BOOL
+  @same same∈Collection×Collection→BOOL
+  @is_slot isSlot∈Node×Mark→BOOL
+  @is_slotable isSlotable∈Node×Mark→BOOL
+  @slot_role isSlot(slot↦mark)=TRUE
+  @phases partition(Phase,{finding},{assigning},{assigned})
+
+end

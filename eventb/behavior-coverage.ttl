@@ -643,11 +643,150 @@ dom:EventB-construct-flagvar a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a returned event object. The variable is not a gUFO class."@en ;
     rdfs:label "construction flag"@en .
 
+dom:EventB-dictionary-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "EventDictionary.buc" ;
+    ebcov:rodinElement "Event" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Classification; claim: carrier set. The set is the event whose attributes the dictionary writes. The returned object stays dom:EventB-construct."@en ;
+    rdfs:label "dictionary event carrier"@en .
+
+dom:EventB-dictionary-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EventDictionary.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition absent applying converted. The constants are machine state. converted is not the constructor's constructed phase, so this development does not refine dom:EventB-construct."@en ;
+    rdfs:label "dictionary phase"@en .
+
+dom:EventB-dictionary-materialize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ApplyDictionary.bum" ;
+    ebcov:rodinElement "materialize" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:action "dictionary ≔ convert(missing↦mark)" ;
+    ebcov:action "pending ≔ membersOf(convert(missing↦mark)↦mark)" ;
+    ebcov:action "phase ≔ applying" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: dictionary absent, after the missing value is a dictionary and its members are pending. The dictionary and the source of the missing value are machine state. The closure does not import a Web IDL ontology, and this repository does not mint one. A Realm is not this assignment."@en ;
+    rdfs:label "materialize dictionary"@en .
+
+dom:EventB-dictionary-materialize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplyDictionary_flag.bum" ;
+    ebcov:rodinElement "materialize" ;
+    ebcov:refines "materialize" ;
+    ebcov:guard "phase=absent" ;
+    ebcov:action "dictionary ≔ convert(missing↦mark)" ;
+    ebcov:action "pending ≔ membersOf(convert(missing↦mark)↦mark)" ;
+    ebcov:action "phase ≔ applying" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: dictionary absent, after the missing value is a dictionary and its members are pending. The concrete event leaves the applied flag false."@en ;
+    rdfs:label "materialize dictionary refinement"@en .
+
+dom:EventB-dictionary-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "ApplyDictionary.bum" ;
+    ebcov:rodinElement "applyMember" ;
+    ebcov:guard "phase=applying" ;
+    ebcov:guard "member∈Member" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "inDict(pending↦member)=TRUE" ;
+    ebcov:guard "hasAttribute(eventObject↦member)=TRUE" ;
+    ebcov:action "pending ≔ drop(pending↦member)" ;
+    ebcov:action "attributes ≔ write(attributes↦pairOf(member↦lookup(dictionary↦member)))" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: one dictionary member still pending, after that member initializes the matching attribute. Members and values are machine state. drop removes one member."@en ;
+    rdfs:label "apply dictionary member"@en .
+
+dom:EventB-dictionary-apply-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplyDictionary_flag.bum" ;
+    ebcov:rodinElement "applyMember" ;
+    ebcov:refines "applyMember" ;
+    ebcov:guard "phase=applying" ;
+    ebcov:guard "member∈Member" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "inDict(pending↦member)=TRUE" ;
+    ebcov:guard "hasAttribute(eventObject↦member)=TRUE" ;
+    ebcov:action "pending ≔ drop(pending↦member)" ;
+    ebcov:action "attributes ≔ write(attributes↦pairOf(member↦lookup(dictionary↦member)))" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: one dictionary member still pending, after that member initializes the matching attribute. The concrete event keeps the write and does not set the applied flag."@en ;
+    rdfs:label "apply dictionary member refinement"@en .
+
+dom:EventB-dictionary-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "ApplyDictionary.bum" ;
+    ebcov:rodinElement "skipMember" ;
+    ebcov:guard "phase=applying" ;
+    ebcov:guard "member∈Member" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "inDict(pending↦member)=TRUE" ;
+    ebcov:guard "hasAttribute(eventObject↦member)=FALSE" ;
+    ebcov:action "pending ≔ drop(pending↦member)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: one dictionary member still pending, after it is removed because the event has no such attribute. The member is not written."@en ;
+    rdfs:label "skip dictionary member"@en .
+
+dom:EventB-dictionary-skip-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplyDictionary_flag.bum" ;
+    ebcov:rodinElement "skipMember" ;
+    ebcov:refines "skipMember" ;
+    ebcov:guard "phase=applying" ;
+    ebcov:guard "member∈Member" ;
+    ebcov:guard "eventObject∈Event" ;
+    ebcov:guard "inDict(pending↦member)=TRUE" ;
+    ebcov:guard "hasAttribute(eventObject↦member)=FALSE" ;
+    ebcov:action "pending ≔ drop(pending↦member)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: one dictionary member still pending, after it is removed because the event has no such attribute. The concrete event does not set the applied flag."@en ;
+    rdfs:label "skip dictionary member refinement"@en .
+
 dom:EventB-construct-dictionary a ebcov:EventBCoverage ;
     ebcov:clauseNumber "constructing-events" ;
-    ebcov:status "recorded" ;
-    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The inner creation steps convert a dictionary in a Realm. The closure document https://hiltonroscoe.com/ns/gufo/dom#model imports the spine, gUFO, and markup. It does not import a Web IDL ontology, and this repository does not mint one. The returned event object stays dom:EventB-construct."@en ;
-    rdfs:label "construction dictionary"@en .
+    ebcov:status "machine" ;
+    ebcov:subject dom:EventObject ;
+    ebcov:rodinComponent "ApplyDictionary.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=applying" ;
+    ebcov:guard "pending=empty" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: dictionary members pending, after each member has been applied or skipped. The dictionary is machine state. This after-state is not the returned event object, so it does not refine dom:EventB-construct."@en ;
+    rdfs:label "dictionary converted"@en .
+
+dom:EventB-construct-dictionary-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplyDictionary_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=applying" ;
+    ebcov:guard "pending=empty" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:action "appliedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#EventObject; class: Transition; claim: dictionary members pending, after each member has been applied or skipped. The concrete event sets the flag as the phase becomes converted."@en ;
+    rdfs:label "dictionary converted refinement"@en .
+
+dom:EventB-dictionary-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplyDictionary_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals converted exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "dictionary gluing invariant"@en .
+
+dom:EventB-dictionary-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "constructing-events" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplyDictionary_flag.bum" ;
+    ebcov:rodinElement "appliedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a converted dictionary. The variable is not a gUFO class."@en ;
+    rdfs:label "dictionary flag"@en .
 
 # --- mutation, names, slots ------------------------------------------------
 
@@ -745,12 +884,286 @@ dom:EventB-qualified-name a ebcov:EventBCoverage ;
     ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/dom#QualifiedNameValidation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Validating a qualified name compares it with the Name and QName productions. Those productions are the XML edition. This closure does not import https://hiltonroscoe.com/ns/gufo/xml#."@en ;
     rdfs:label "qualified name check"@en .
 
+dom:EventB-slot-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "context" ;
+    ebcov:subject dom:TreeNode ;
+    ebcov:rodinComponent "AssignSlots.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#TreeNode; class: Classification; claim: carrier set. The set is the tree node. Slot and slotable stay roles of that one class, so the machine does not split them into disjoint carriers. Element and text stay disjoint subkinds. The slot map is machine state."@en ;
+    rdfs:label "slot node carrier"@en .
+
+dom:EventB-slot-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AssignSlots.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition finding assigning assigned. The constants are machine state, not a second slot class."@en ;
+    rdfs:label "slot assignment phase"@en .
+
+dom:EventB-slot-take a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:Slotable ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "takeChild" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:guard "located(slottable↦mark)=TRUE" ;
+    ebcov:guard "matches(foundSlot(slottable↦mark)↦slot)=TRUE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:action "found ≔ add(found↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one child still unexamined, after it is in the found collection because its slot is this slot. Finding is machine state. The slot role stays in the OWL module."@en ;
+    rdfs:label "take matching slottable"@en .
+
+dom:EventB-slot-take-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "takeChild" ;
+    ebcov:refines "takeChild" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:guard "located(slottable↦mark)=TRUE" ;
+    ebcov:guard "matches(foundSlot(slottable↦mark)↦slot)=TRUE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:action "found ≔ add(found↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one child still unexamined, after it is in the found collection because its slot is this slot. The concrete event does not set the assigned flag."@en ;
+    rdfs:label "take matching slottable refinement"@en .
+
+dom:EventB-slot-skip-missing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:Slotable ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "skipMissing" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:guard "located(slottable↦mark)=FALSE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one child still unexamined, after it is removed because it has no slot. It is not added to the found collection."@en ;
+    rdfs:label "skip slottable with no slot"@en .
+
+dom:EventB-slot-skip-missing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "skipMissing" ;
+    ebcov:refines "skipMissing" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:guard "located(slottable↦mark)=FALSE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one child still unexamined, after it is removed because it has no slot. The concrete event does not set the assigned flag."@en ;
+    rdfs:label "skip slottable with no slot refinement"@en .
+
+dom:EventB-slot-skip-other a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:Slotable ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "skipOther" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:guard "located(slottable↦mark)=TRUE" ;
+    ebcov:guard "matches(foundSlot(slottable↦mark)↦slot)=FALSE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one child still unexamined, after it is removed because its slot is a different slot."@en ;
+    rdfs:label "skip slottable of another slot"@en .
+
+dom:EventB-slot-skip-other-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "skipOther" ;
+    ebcov:refines "skipOther" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:guard "located(slottable↦mark)=TRUE" ;
+    ebcov:guard "matches(foundSlot(slottable↦mark)↦slot)=FALSE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one child still unexamined, after it is removed because its slot is a different slot. The concrete event does not set the assigned flag."@en ;
+    rdfs:label "skip slottable of another slot refinement"@en .
+
+dom:EventB-slot-skip-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:TreeNode ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "skipNotSlotable" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=FALSE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#TreeNode; class: Transition; claim: one child still unexamined, after it is removed because it is not a slottable. The slotable role stays in the OWL module."@en ;
+    rdfs:label "skip a node that is not a slottable"@en .
+
+dom:EventB-slot-skip-role-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "skipNotSlotable" ;
+    ebcov:refines "skipNotSlotable" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=FALSE" ;
+    ebcov:guard "member(children↦slottable)=TRUE" ;
+    ebcov:action "children ≔ drop(children↦slottable)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#TreeNode; class: Transition; claim: one child still unexamined, after it is removed because it is not a slottable. The concrete event does not set the assigned flag."@en ;
+    rdfs:label "skip a node that is not a slottable refinement"@en .
+
+dom:EventB-slot-commit-changed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:Slot ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "commitChanged" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "children=empty" ;
+    ebcov:guard "same(found↦initialAssigned)=FALSE" ;
+    ebcov:action "assignedNodes ≔ found" ;
+    ebcov:action "pending ≔ found" ;
+    ebcov:action "signaled ≔ TRUE" ;
+    ebcov:action "phase ≔ assigning" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slot; class: Transition; claim: found slottables differ from the slot's assigned nodes, after those nodes are replaced and the change is noted. The signal is machine state. An HTML agent is not imported."@en ;
+    rdfs:label "replace assigned nodes when they differ"@en .
+
+dom:EventB-slot-commit-changed-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "commitChanged" ;
+    ebcov:refines "commitChanged" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "children=empty" ;
+    ebcov:guard "same(found↦initialAssigned)=FALSE" ;
+    ebcov:action "assignedNodes ≔ found" ;
+    ebcov:action "pending ≔ found" ;
+    ebcov:action "signaled ≔ TRUE" ;
+    ebcov:action "phase ≔ assigning" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slot; class: Transition; claim: found slottables differ from the slot's assigned nodes, after those nodes are replaced and the change is noted. The concrete event leaves the assigned flag false."@en ;
+    rdfs:label "replace assigned nodes when they differ refinement"@en .
+
+dom:EventB-slot-commit-same a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:Slot ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "commitSame" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "children=empty" ;
+    ebcov:guard "same(found↦initialAssigned)=TRUE" ;
+    ebcov:action "assignedNodes ≔ found" ;
+    ebcov:action "pending ≔ found" ;
+    ebcov:action "phase ≔ assigning" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slot; class: Transition; claim: found slottables match the slot's assigned nodes, after those nodes are kept and assignment of each slottable begins. The change is not noted."@en ;
+    rdfs:label "keep assigned nodes when they match"@en .
+
+dom:EventB-slot-commit-same-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "commitSame" ;
+    ebcov:refines "commitSame" ;
+    ebcov:guard "phase=finding" ;
+    ebcov:guard "children=empty" ;
+    ebcov:guard "same(found↦initialAssigned)=TRUE" ;
+    ebcov:action "assignedNodes ≔ found" ;
+    ebcov:action "pending ≔ found" ;
+    ebcov:action "phase ≔ assigning" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slot; class: Transition; claim: found slottables match the slot's assigned nodes, after those nodes are kept and assignment of each slottable begins. The concrete event leaves the assigned flag false."@en ;
+    rdfs:label "keep assigned nodes when they match refinement"@en .
+
+dom:EventB-slot-assign-one a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "machine" ;
+    ebcov:subject dom:Slotable ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "assignOne" ;
+    ebcov:guard "phase=assigning" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(pending↦slottable)=TRUE" ;
+    ebcov:action "pending ≔ drop(pending↦slottable)" ;
+    ebcov:action "slotMap ≔ place(slotMap↦pairOf(slottable↦slot))" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one found slottable still pending, after the slot map records it for this slot. The slot map is machine state. The slot and slotable roles stay in the OWL module."@en ;
+    rdfs:label "assign one slottable"@en .
+
+dom:EventB-slot-assign-one-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "assignOne" ;
+    ebcov:refines "assignOne" ;
+    ebcov:guard "phase=assigning" ;
+    ebcov:guard "slottable∈Node" ;
+    ebcov:guard "isSlotable(slottable↦mark)=TRUE" ;
+    ebcov:guard "member(pending↦slottable)=TRUE" ;
+    ebcov:action "pending ≔ drop(pending↦slottable)" ;
+    ebcov:action "slotMap ≔ place(slotMap↦pairOf(slottable↦slot))" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: one found slottable still pending, after the slot map records it for this slot. The concrete event does not set the assigned flag."@en ;
+    rdfs:label "assign one slottable refinement"@en .
+
 dom:EventB-slot-assignment a ebcov:EventBCoverage ;
     ebcov:clauseNumber "assigning-slotables-and-slots" ;
-    ebcov:status "recorded" ;
+    ebcov:status "machine" ;
     ebcov:subject dom:Slotable ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: slottables unassigned, after each is assigned to a slot. EventBText rejects the guard: not Event-B text at '∀' in ∀n·n∈Slotable⇒assigned(n). The sentence is recorded. The slot and slotable roles stay in the OWL module."@en ;
+    ebcov:rodinComponent "AssignSlotables.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=assigning" ;
+    ebcov:guard "pending=empty" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: slottables pending, after each found slottable is in the slot map. The slot map is machine state. The slot and slotable roles stay in the OWL module."@en ;
     rdfs:label "slot assignment"@en .
+
+dom:EventB-slot-assignment-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=assigning" ;
+    ebcov:guard "pending=empty" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:action "assignedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Transition; claim: slottables pending, after each found slottable is in the slot map. The concrete event sets the flag as the phase becomes assigned."@en ;
+    rdfs:label "slot assignment refinement"@en .
+
+dom:EventB-slot-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals assigned exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "slot assignment gluing invariant"@en .
+
+dom:EventB-slot-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AssignSlotables_flag.bum" ;
+    ebcov:rodinElement "assignedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of assigned slottables. The variable is not a gUFO class."@en ;
+    rdfs:label "slot assignment flag"@en .
+
+dom:EventB-slot-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "assigning-slotables-and-slots" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject dom:Slotable ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/dom#Slotable; class: Shape; claim: order of the host's children and of the slot's descendants. Those individuals are present together before and after each removal. The shape is not a phase. The slot map stays dom:EventB-slot-assignment."@en ;
+    rdfs:label "slottable order"@en .
 
 dom:EventB-listener-set a ebcov:EventBCoverage ;
     ebcov:clauseNumber "observing-event-listeners" ;

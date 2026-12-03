@@ -1,0 +1,46 @@
+context EventDictionary /* The dictionary is machine state. It is not a Web IDL class and not a Realm. */
+
+sets
+  Event
+  Member
+  Value
+  Map
+  Collection
+  Binding
+  Source
+  Phase
+  Mark
+
+constants
+  missing
+  mark
+  empty
+  emptyMap
+  convert
+  membersOf
+  inDict
+  drop
+  lookup
+  hasAttribute
+  pairOf
+  write
+  absent
+  applying
+  converted
+
+axioms
+  @missing missing∈Source
+  @mark mark∈Mark
+  @empty empty∈Collection
+  @empty_map emptyMap∈Map
+  @convert convert∈Source×Mark→Map
+  @members membersOf∈Map×Mark→Collection
+  @in_dict inDict∈Collection×Member→BOOL
+  @drop drop∈Collection×Member→Collection
+  @lookup lookup∈Map×Member→Value
+  @has_attribute hasAttribute∈Event×Member→BOOL
+  @pair pairOf∈Member×Value→Binding
+  @write write∈Map×Binding→Map
+  @phases partition(Phase,{absent},{applying},{converted})
+
+end
